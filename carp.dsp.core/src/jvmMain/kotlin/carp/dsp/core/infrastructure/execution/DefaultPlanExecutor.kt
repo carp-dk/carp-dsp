@@ -487,7 +487,7 @@ class DefaultPlanExecutor(
 
         val now = Clock.System.now()
         return ExecutionReport(
-            runId = runId,
+            executionId = runId,
             planId = UUID.parse(plan.planId),
             startedAt = now,
             finishedAt = now,
@@ -515,7 +515,7 @@ class DefaultPlanExecutor(
         val overallStatus = deriveOverallStatus(stepResults)
 
         return ExecutionReport(
-            runId = runId,
+            executionId = runId,
             planId = UUID.parse(plan.planId),
             startedAt = stepResults.firstOrNull { it.startedAt != null }?.startedAt,
             finishedAt = stepResults.lastOrNull { it.finishedAt != null }?.finishedAt,

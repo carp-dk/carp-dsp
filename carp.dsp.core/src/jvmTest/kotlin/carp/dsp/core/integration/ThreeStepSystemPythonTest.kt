@@ -54,7 +54,7 @@ class ThreeStepSystemPythonTest : IntegrationTestBase()
 
         // Report completeness
         assertNotNull( report.planId )
-        assertNotNull( report.runId )
+        assertNotNull( report.executionId )
         assertNotNull( report.startedAt )
         assertNotNull( report.finishedAt )
         assertTrue( report.finishedAt!! >= report.startedAt!! )

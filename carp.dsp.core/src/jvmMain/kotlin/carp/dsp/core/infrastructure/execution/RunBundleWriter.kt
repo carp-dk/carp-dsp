@@ -64,7 +64,7 @@ internal object RunBundleWriter
     {
         val files = root.walkTopDown().filter { it.isFile && it.name != CRATE }
             .map { it.relativeTo( root ).invariantSeparatorsPath }.sorted().toList()
-        val runId = "#run-${report.runId}"
+        val runId = "#run-${report.executionId}"
         val graph = buildJsonArray {
             add( metadataEntity() )
             add( rootEntity( plan, report, files, runId ) )

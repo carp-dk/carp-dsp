@@ -48,7 +48,7 @@ class IntegrationTestBaseTest : IntegrationTestBase()
         // Just verify they don't throw
         val emptyReport = ExecutionReport(
             planId = UUID.randomUUID(),
-            runId = UUID.randomUUID(),
+            executionId = UUID.randomUUID(),
             status = ExecutionStatus.SUCCEEDED,
             issues = emptyList(),
             startedAt = Clock.System.now(),

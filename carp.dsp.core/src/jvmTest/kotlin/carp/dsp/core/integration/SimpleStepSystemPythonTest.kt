@@ -84,7 +84,7 @@ class SimpleStepSystemPythonTest : IntegrationTestBase()
         val report = executeAndVerify( plan )
 
         assertNotNull( report.planId )
-        assertNotNull( report.runId )
+        assertNotNull( report.executionId )
         assertNotNull( report.status )
         assertNotNull( report.issues )
         assertNotNull( report.startedAt )

@@ -126,7 +126,7 @@ class MinimalWorkflowIntegrationTest : IntegrationTestBase()
 
         // Verify report top-level fields
         assertNotNull( report.planId, "planId should be set" )
-        assertNotNull( report.runId, "runId should be set" )
+        assertNotNull( report.executionId, "executionId should be set" )
         assertEquals( ExecutionStatus.SUCCEEDED, report.status, "status should be SUCCEEDED" )
         assertNotNull( report.startedAt, "startedAt should be set" )
         assertNotNull( report.finishedAt, "finishedAt should be set" )
@@ -237,7 +237,7 @@ class MinimalWorkflowIntegrationTest : IntegrationTestBase()
         // Output file is at: {tmpDir}/{normalizedWorkflowName}/run_{runId}/steps/01_write_file/outputs/output-txt.txt
         val normalizedWorkflowName = WorkspacePathFormatter.formatWorkflowName( plan.workflowName )
         val outputFile = tmpDir.resolve( normalizedWorkflowName )
-            .resolve( "run_${report.runId}" )
+            .resolve( "run_${report.executionId}" )
             .resolve( "steps/01_write_file/outputs/output-txt.txt" )
         assertTrue( outputFile.exists(), "Output should exist at workspace-relative path: $outputFile" )
         assertTrue( outputFile.readText().contains( "hello" ) )
