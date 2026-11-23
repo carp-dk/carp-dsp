@@ -1,14 +1,14 @@
 package carp.dsp.core.infrastructure.execution
 
+import carp.dsp.core.application.execution.ArtefactStore
+import carp.dsp.core.application.plan.CommandSpec
+import carp.dsp.core.application.plan.ExpandedArg
+import carp.dsp.core.application.plan.PlannedStep
+import carp.dsp.core.application.plan.ResolvedBindings
 import carp.dsp.core.application.plan.createBindingsWithInputsOutputs
 import carp.dsp.core.application.plan.createResolvedOutput
-import dk.cachet.carp.analytics.application.execution.ArtefactStore
 import dk.cachet.carp.analytics.application.execution.ProducedOutputRef
 import dk.cachet.carp.analytics.application.execution.ResourceRef
-import dk.cachet.carp.analytics.application.plan.CommandSpec
-import dk.cachet.carp.analytics.application.plan.ExpandedArg
-import dk.cachet.carp.analytics.application.plan.PlannedStep
-import dk.cachet.carp.analytics.application.plan.ResolvedBindings
 import dk.cachet.carp.analytics.domain.data.FileFormat
 import dk.cachet.carp.analytics.domain.workflow.StepMetadata
 import dk.cachet.carp.common.application.UUID
@@ -94,7 +94,7 @@ class ArtefactRecorderTest {
             stepId: UUID,
             outputId: UUID,
             location: ResourceRef,
-            metadata: dk.cachet.carp.analytics.application.execution.ArtefactMetadata
+            metadata: carp.dsp.core.application.execution.ArtefactMetadata
         ): ProducedOutputRef {
             val ref = ProducedOutputRef(outputId, location, metadata.sizeBytes, metadata.sha256, metadata.contentType)
             recorded.add(ref)

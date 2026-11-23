@@ -1,6 +1,6 @@
 package carp.dsp.core.infrastructure.runtime.command
 
-import dk.cachet.carp.analytics.application.plan.ExpandedArg
+import carp.dsp.core.application.plan.ExpandedArg
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue

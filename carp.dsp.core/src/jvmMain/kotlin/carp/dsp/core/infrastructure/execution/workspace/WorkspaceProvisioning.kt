@@ -33,7 +33,7 @@ typealias StepFiles = Map<String, FileSource>
  * inputs), consumed by [WorkspaceProvisioner] when the workspace is created.
  *
  * This is the provisioning half of a runnable workflow - the physical materials,
- * kept separate from the logical [dk.cachet.carp.analytics.application.plan.ExecutionPlan]
+ * kept separate from the logical [carp.dsp.core.application.plan.ExecutionPlan]
  * so the plan stays a pure DAG and is not re-serialised to carry file bytes.
  */
 data class WorkspaceProvisioning(

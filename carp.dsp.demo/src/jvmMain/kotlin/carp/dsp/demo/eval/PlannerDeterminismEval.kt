@@ -1,10 +1,10 @@
 package carp.dsp.demo.eval
 
+import carp.dsp.core.application.plan.ExecutionPlan
 import carp.dsp.core.application.run.WorkflowExecutor
 import carp.dsp.core.application.run.WorkflowSource
 import carp.dsp.demo.io.DemoIo
 import carp.dsp.steps.ClasspathStepLibrary
-import dk.cachet.carp.analytics.application.plan.ExecutionPlan
 import java.io.File
 import java.security.MessageDigest
 

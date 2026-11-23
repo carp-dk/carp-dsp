@@ -1,9 +1,9 @@
 package carp.dsp.core.application.plan
 
-import dk.cachet.carp.analytics.application.plan.ExpandedArg
-import dk.cachet.carp.analytics.application.plan.PlanIssue
-import dk.cachet.carp.analytics.application.plan.PlanIssueSeverity
-import dk.cachet.carp.analytics.application.plan.ResolvedBindings
+import carp.dsp.core.application.plan.ExpandedArg
+import carp.dsp.core.application.plan.PlanIssue
+import carp.dsp.core.application.plan.PlanIssueSeverity
+import carp.dsp.core.application.plan.ResolvedBindings
 import dk.cachet.carp.analytics.domain.tasks.ArgToken
 import dk.cachet.carp.analytics.domain.tasks.InputPathSubstitutionRef
 import dk.cachet.carp.analytics.domain.tasks.InputRef

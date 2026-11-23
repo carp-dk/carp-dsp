@@ -11,7 +11,7 @@ import carp.dsp.core.application.authoring.descriptor.StepDescriptor
 import carp.dsp.core.application.authoring.descriptor.StepMetadataDescriptor
 import carp.dsp.core.application.authoring.descriptor.WorkflowDescriptor
 import carp.dsp.core.application.authoring.descriptor.WorkflowMetadataDescriptor
-import carp.dsp.core.application.environment.CondaEnvironmentDefinition
+import dk.cachet.carp.analytics.domain.environment.CondaEnvironmentDefinition
 import dk.cachet.carp.analytics.domain.tasks.CommandTaskDefinition
 import dk.cachet.carp.analytics.domain.tasks.PythonTaskDefinition
 import dk.cachet.carp.analytics.domain.workflow.Step

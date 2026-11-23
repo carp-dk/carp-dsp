@@ -2,8 +2,8 @@ package carp.dsp.core.infrastructure.runtime
 
 import carp.dsp.core.application.execution.CommandPolicy
 import carp.dsp.core.application.execution.RelativePath
-import dk.cachet.carp.analytics.application.plan.CommandSpec
-import dk.cachet.carp.analytics.application.plan.ExpandedArg
+import carp.dsp.core.application.plan.CommandSpec
+import carp.dsp.core.application.plan.ExpandedArg
 import org.junit.Assume.assumeTrue
 import java.io.File
 import java.io.IOException

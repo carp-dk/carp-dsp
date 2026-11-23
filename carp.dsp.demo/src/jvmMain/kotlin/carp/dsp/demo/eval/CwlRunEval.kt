@@ -1,5 +1,7 @@
 package carp.dsp.demo.eval
 
+import carp.dsp.core.application.plan.ExecutionPlan
+import carp.dsp.core.application.plan.PixiEnvironmentRef
 import carp.dsp.core.application.run.WorkflowExecutor
 import carp.dsp.core.application.run.WorkflowPackage
 import carp.dsp.core.application.translation.cwl.DspToCwlExporter
@@ -9,8 +11,6 @@ import carp.dsp.demo.io.DemoRun
 import carp.dsp.demo.io.MobgapScripts
 import carp.dsp.steps.ClasspathStepLibrary
 import dk.cachet.carp.analytics.application.execution.ExecutionStatus
-import dk.cachet.carp.analytics.application.plan.ExecutionPlan
-import dk.cachet.carp.analytics.application.plan.PixiEnvironmentRef
 import dk.cachet.carp.common.application.UUID
 import java.io.File
 import java.util.Locale

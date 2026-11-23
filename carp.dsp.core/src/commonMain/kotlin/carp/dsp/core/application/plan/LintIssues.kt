@@ -1,8 +1,8 @@
 package carp.dsp.core.application.plan
 
-import dk.cachet.carp.analytics.application.plan.ExecutionPlan
-import dk.cachet.carp.analytics.application.plan.PlanIssue
-import dk.cachet.carp.analytics.application.plan.PlanIssueSeverity
+import carp.dsp.core.application.plan.ExecutionPlan
+import carp.dsp.core.application.plan.PlanIssue
+import carp.dsp.core.application.plan.PlanIssueSeverity
 import dk.cachet.carp.analytics.domain.validation.ValidationResult
 import dk.cachet.carp.analytics.domain.validation.ValidationSeverity
 

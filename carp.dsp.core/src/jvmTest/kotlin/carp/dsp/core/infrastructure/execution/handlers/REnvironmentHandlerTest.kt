@@ -1,9 +1,9 @@
 package carp.dsp.core.infrastructure.execution.handlers
 
-import carp.dsp.core.application.environment.REnvironmentDefinition
+import carp.dsp.core.application.plan.CondaEnvironmentRef
+import carp.dsp.core.application.plan.REnvironmentRef
 import dk.cachet.carp.analytics.application.exceptions.EnvironmentSetupException
-import dk.cachet.carp.analytics.application.plan.CondaEnvironmentRef
-import dk.cachet.carp.analytics.application.plan.REnvironmentRef
+import dk.cachet.carp.analytics.domain.environment.REnvironmentDefinition
 import dk.cachet.carp.common.application.UUID
 import kotlinx.serialization.json.Json
 import java.nio.file.Path

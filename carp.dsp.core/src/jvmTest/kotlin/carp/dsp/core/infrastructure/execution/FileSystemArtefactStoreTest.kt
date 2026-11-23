@@ -1,7 +1,7 @@
 package carp.dsp.core.infrastructure.execution
 
-import dk.cachet.carp.analytics.application.execution.ArtefactMetadata
-import dk.cachet.carp.analytics.application.execution.ArtefactStore
+import carp.dsp.core.application.execution.ArtefactMetadata
+import carp.dsp.core.application.execution.ArtefactStore
 import dk.cachet.carp.analytics.application.execution.ResourceKind
 import dk.cachet.carp.analytics.application.execution.ResourceRef
 import dk.cachet.carp.common.application.UUID

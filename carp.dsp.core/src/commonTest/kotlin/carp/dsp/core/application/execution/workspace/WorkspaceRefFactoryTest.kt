@@ -1,6 +1,7 @@
 package carp.dsp.core.application.execution.workspace
 
 import dk.cachet.carp.analytics.application.execution.ResourceKind
+import dk.cachet.carp.analytics.application.execution.ResourceRef
 import dk.cachet.carp.common.application.UUID
 import kotlin.test.Test
 import kotlin.test.assertEquals

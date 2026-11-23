@@ -1,11 +1,11 @@
 package carp.dsp.core.infrastructure.execution
 
 import carp.dsp.core.application.execution.workspace.WorkspaceRefFactory
+import carp.dsp.core.application.plan.ResolvedBindings
 import carp.dsp.core.application.plan.createResolvedOutput
 import dk.cachet.carp.analytics.application.execution.ExecutionIssueKind
 import dk.cachet.carp.analytics.application.execution.ExecutionStatus
 import dk.cachet.carp.analytics.application.execution.FailureKind
-import dk.cachet.carp.analytics.application.plan.ResolvedBindings
 import dk.cachet.carp.analytics.domain.workflow.StepMetadata
 import dk.cachet.carp.common.application.UUID
 import java.nio.file.Files

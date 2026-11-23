@@ -1,10 +1,10 @@
 package carp.dsp.demo.eval
 
+import carp.dsp.core.application.plan.PlanIssueSeverity
 import carp.dsp.core.application.run.WorkflowExecutor
 import carp.dsp.core.application.run.WorkflowSource
-import carp.dsp.steps.ClasspathStepLibrary
 import carp.dsp.demo.io.DemoIo
-import dk.cachet.carp.analytics.application.plan.PlanIssueSeverity
+import carp.dsp.steps.ClasspathStepLibrary
 import java.io.File
 import java.time.Instant
 

@@ -1,8 +1,8 @@
 package carp.dsp.core.integration
 
+import dk.cachet.carp.analytics.application.execution.EnvironmentExecutionLogs
 import dk.cachet.carp.analytics.application.execution.ExecutionReport
 import dk.cachet.carp.analytics.application.execution.ExecutionStatus
-import dk.cachet.carp.analytics.infrastructure.execution.EnvironmentExecutionLogs
 import dk.cachet.carp.common.application.UUID
 import kotlin.test.Test
 import kotlin.test.assertEquals

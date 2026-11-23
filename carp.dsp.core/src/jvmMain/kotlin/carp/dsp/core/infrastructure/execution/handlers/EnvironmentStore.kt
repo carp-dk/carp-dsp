@@ -1,9 +1,9 @@
 package carp.dsp.core.infrastructure.execution.handlers
 
-import dk.cachet.carp.analytics.application.plan.CondaEnvironmentRef
-import dk.cachet.carp.analytics.application.plan.EnvironmentRef
-import dk.cachet.carp.analytics.application.plan.PixiEnvironmentRef
-import dk.cachet.carp.analytics.application.plan.REnvironmentRef
+import carp.dsp.core.application.plan.CondaEnvironmentRef
+import carp.dsp.core.application.plan.EnvironmentRef
+import carp.dsp.core.application.plan.PixiEnvironmentRef
+import carp.dsp.core.application.plan.REnvironmentRef
 import kotlinx.serialization.json.Json
 import java.nio.file.Path
 import java.security.MessageDigest

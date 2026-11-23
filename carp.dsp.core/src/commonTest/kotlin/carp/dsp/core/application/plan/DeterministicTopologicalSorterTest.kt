@@ -305,8 +305,8 @@ class DeterministicTopologicalSorterTest {
         val invalidResult = TopologicalSortResult(
             ordered = emptyList(),
             issues = listOf(
-                dk.cachet.carp.analytics.application.plan.PlanIssue(
-                    severity = dk.cachet.carp.analytics.application.plan.PlanIssueSeverity.ERROR,
+                carp.dsp.core.application.plan.PlanIssue(
+                    severity = carp.dsp.core.application.plan.PlanIssueSeverity.ERROR,
                     code = "TEST_ERROR",
                     message = "Test error",
                     stepId = null
@@ -432,7 +432,7 @@ class DeterministicTopologicalSorterTest {
 
         val issue = result.issues[0]
         assertEquals("WORKFLOW_CYCLE_DETECTED", issue.code)
-        assertEquals(dk.cachet.carp.analytics.application.plan.PlanIssueSeverity.ERROR, issue.severity)
+        assertEquals(carp.dsp.core.application.plan.PlanIssueSeverity.ERROR, issue.severity)
         assertNull(issue.stepId) // Should be null for workflow-level issues
 
         // Verify message contains all cycle nodes in sorted order (line 95)

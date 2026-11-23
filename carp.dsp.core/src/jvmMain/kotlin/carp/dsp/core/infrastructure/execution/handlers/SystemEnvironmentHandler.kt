@@ -1,8 +1,8 @@
 package carp.dsp.core.infrastructure.execution.handlers
 
-import dk.cachet.carp.analytics.application.plan.EnvironmentRef
-import dk.cachet.carp.analytics.application.plan.SystemEnvironmentRef
-import dk.cachet.carp.analytics.infrastructure.execution.EnvironmentHandler
+import carp.dsp.core.application.plan.EnvironmentRef
+import carp.dsp.core.application.plan.SystemEnvironmentRef
+import carp.dsp.core.infrastructure.execution.EnvironmentHandler
 
 /**
  * No-op handler for system environments.

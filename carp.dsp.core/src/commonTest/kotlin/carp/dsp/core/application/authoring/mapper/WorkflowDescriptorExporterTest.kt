@@ -8,13 +8,13 @@ import carp.dsp.core.application.authoring.descriptor.ScriptEntryPointDescriptor
 import carp.dsp.core.application.authoring.descriptor.StepDescriptor
 import carp.dsp.core.application.authoring.descriptor.WorkflowDescriptor
 import carp.dsp.core.application.authoring.serialization.descriptorYaml
-import carp.dsp.core.application.environment.CondaEnvironmentDefinition
-import carp.dsp.core.application.environment.PixiEnvironmentDefinition
 import dk.cachet.carp.analytics.application.exceptions.UnsupportedTaskTypeException
 import dk.cachet.carp.analytics.domain.data.FileFormat
 import dk.cachet.carp.analytics.domain.data.FileLocation
 import dk.cachet.carp.analytics.domain.data.InputDataSpec
 import dk.cachet.carp.analytics.domain.data.OutputDataSpec
+import dk.cachet.carp.analytics.domain.environment.CondaEnvironmentDefinition
+import dk.cachet.carp.analytics.domain.environment.PixiEnvironmentDefinition
 import dk.cachet.carp.analytics.domain.tasks.CommandTaskDefinition
 import dk.cachet.carp.analytics.domain.tasks.InputRef
 import dk.cachet.carp.analytics.domain.tasks.Literal

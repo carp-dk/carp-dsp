@@ -1,10 +1,10 @@
 package carp.dsp.core.infrastructure.execution
 
+import carp.dsp.core.application.execution.ArtefactMetadata
+import carp.dsp.core.application.execution.ArtefactRecord
+import carp.dsp.core.application.execution.ArtefactStore
 import dk.cachet.carp.analytics.application.exceptions.ArtefactCollectionException
 import dk.cachet.carp.analytics.application.exceptions.ExecutionIOException
-import dk.cachet.carp.analytics.application.execution.ArtefactMetadata
-import dk.cachet.carp.analytics.application.execution.ArtefactRecord
-import dk.cachet.carp.analytics.application.execution.ArtefactStore
 import dk.cachet.carp.analytics.application.execution.ProducedOutputRef
 import dk.cachet.carp.analytics.application.execution.ResourceKind
 import dk.cachet.carp.analytics.application.execution.ResourceRef

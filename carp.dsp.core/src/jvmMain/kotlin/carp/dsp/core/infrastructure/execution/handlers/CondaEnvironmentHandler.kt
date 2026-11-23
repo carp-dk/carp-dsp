@@ -1,16 +1,16 @@
 package carp.dsp.core.infrastructure.execution.handlers
 
 import carp.dsp.core.application.execution.CommandPolicy
+import carp.dsp.core.application.plan.CommandSpec
+import carp.dsp.core.application.plan.CondaEnvironmentRef
+import carp.dsp.core.application.plan.EnvironmentRef
+import carp.dsp.core.application.plan.ExpandedArg
+import carp.dsp.core.application.runtime.CommandResult
+import carp.dsp.core.application.runtime.CommandRunner
+import carp.dsp.core.infrastructure.execution.EnvironmentHandler
 import carp.dsp.core.infrastructure.runtime.JvmCommandRunner
 import dk.cachet.carp.analytics.application.exceptions.EnvironmentSetupException
 import dk.cachet.carp.analytics.application.exceptions.ProcessExecutionException
-import dk.cachet.carp.analytics.application.plan.CommandSpec
-import dk.cachet.carp.analytics.application.plan.CondaEnvironmentRef
-import dk.cachet.carp.analytics.application.plan.EnvironmentRef
-import dk.cachet.carp.analytics.application.plan.ExpandedArg
-import dk.cachet.carp.analytics.application.runtime.CommandResult
-import dk.cachet.carp.analytics.application.runtime.CommandRunner
-import dk.cachet.carp.analytics.infrastructure.execution.EnvironmentHandler
 
 /**
  * Handles Conda environment setup, execution, and teardown.

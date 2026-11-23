@@ -1,11 +1,11 @@
 package carp.dsp.core.infrastructure.execution
 
+import carp.dsp.core.application.plan.EnvironmentRef
+import carp.dsp.core.infrastructure.execution.EnvironmentHandler
 import carp.dsp.core.infrastructure.execution.handlers.CondaEnvironmentHandler
 import carp.dsp.core.infrastructure.execution.handlers.PixiEnvironmentHandler
 import carp.dsp.core.infrastructure.execution.handlers.REnvironmentHandler
 import carp.dsp.core.infrastructure.execution.handlers.SystemEnvironmentHandler
-import dk.cachet.carp.analytics.application.plan.EnvironmentRef
-import dk.cachet.carp.analytics.infrastructure.execution.EnvironmentHandler
 
 /**
  * Routes EnvironmentRef to appropriate handler.

@@ -1,5 +1,6 @@
 package carp.dsp.core.application.environment
 
+import dk.cachet.carp.analytics.domain.environment.PixiEnvironmentDefinition
 import dk.cachet.carp.common.application.UUID
 import kotlinx.serialization.json.Json
 import kotlin.test.Test

@@ -1,8 +1,8 @@
 package carp.dsp.core.infrastructure.execution
 
-import dk.cachet.carp.analytics.application.plan.EnvironmentRef
-import dk.cachet.carp.analytics.infrastructure.execution.EnvironmentMetadata
-import dk.cachet.carp.analytics.infrastructure.execution.EnvironmentRegistry
+import carp.dsp.core.application.plan.EnvironmentRef
+import carp.dsp.core.infrastructure.execution.EnvironmentMetadata
+import carp.dsp.core.infrastructure.execution.EnvironmentRegistry
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import java.nio.file.Path

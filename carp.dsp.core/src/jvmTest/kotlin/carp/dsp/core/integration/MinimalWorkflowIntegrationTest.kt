@@ -1,10 +1,10 @@
 package carp.dsp.core.integration
 
 import carp.dsp.core.application.authoring.mapper.WorkflowDescriptorImporter
+import carp.dsp.core.application.execution.workspace.WorkspacePathFormatter
+import carp.dsp.core.application.plan.SystemEnvironmentRef
 import dk.cachet.carp.analytics.application.execution.ExecutionIssueKind
 import dk.cachet.carp.analytics.application.execution.ExecutionStatus
-import dk.cachet.carp.analytics.application.execution.workspace.WorkspacePathFormatter
-import dk.cachet.carp.analytics.application.plan.SystemEnvironmentRef
 import kotlin.io.path.exists
 import kotlin.io.path.readText
 import kotlin.test.Test

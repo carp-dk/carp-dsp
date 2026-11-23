@@ -1,12 +1,12 @@
 package carp.dsp.core.infrastructure.execution
 
-import dk.cachet.carp.analytics.application.execution.LogRecord
+import carp.dsp.core.application.execution.LogRecord
+import carp.dsp.core.application.execution.StepLogRecorder
+import carp.dsp.core.application.execution.workspace.ExecutionWorkspace
+import carp.dsp.core.application.plan.PlannedStep
+import carp.dsp.core.application.runtime.CommandResult
 import dk.cachet.carp.analytics.application.execution.ResourceKind
 import dk.cachet.carp.analytics.application.execution.ResourceRef
-import dk.cachet.carp.analytics.application.execution.StepLogRecorder
-import dk.cachet.carp.analytics.application.execution.workspace.ExecutionWorkspace
-import dk.cachet.carp.analytics.application.plan.PlannedStep
-import dk.cachet.carp.analytics.application.runtime.CommandResult
 import dk.cachet.carp.common.application.UUID
 import java.nio.file.Path
 import java.nio.file.Paths

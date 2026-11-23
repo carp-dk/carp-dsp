@@ -1,14 +1,14 @@
 package carp.dsp.demo.demos
 
+import carp.dsp.core.application.execution.workspace.ExecutionWorkspace
+import carp.dsp.core.application.execution.workspace.StepInfo
+import carp.dsp.core.application.execution.workspace.WorkspaceManager
+import carp.dsp.core.application.plan.*
 import carp.dsp.core.infrastructure.execution.CommandStepRunner
 import carp.dsp.core.infrastructure.execution.FileSystemArtefactRecorder
 import carp.dsp.core.infrastructure.execution.FileSystemArtefactStore
 import carp.dsp.core.infrastructure.execution.FileSystemStepLogRecorder
 import carp.dsp.core.infrastructure.runtime.JvmCommandRunner
-import dk.cachet.carp.analytics.application.execution.workspace.ExecutionWorkspace
-import dk.cachet.carp.analytics.application.execution.workspace.StepInfo
-import dk.cachet.carp.analytics.application.execution.workspace.WorkspaceManager
-import dk.cachet.carp.analytics.application.plan.*
 import dk.cachet.carp.analytics.domain.workflow.StepMetadata
 import dk.cachet.carp.common.application.UUID
 import java.nio.file.Files

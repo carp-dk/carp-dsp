@@ -1,11 +1,10 @@
 package carp.dsp.core.application.plan
 
-import carp.dsp.core.application.environment.CondaEnvironmentDefinition
-import dk.cachet.carp.analytics.application.plan.*
 import dk.cachet.carp.analytics.domain.data.FileFormat
 import dk.cachet.carp.analytics.domain.data.FileLocation
 import dk.cachet.carp.analytics.domain.data.InputDataSpec
 import dk.cachet.carp.analytics.domain.data.OutputDataSpec
+import dk.cachet.carp.analytics.domain.environment.CondaEnvironmentDefinition
 import dk.cachet.carp.analytics.domain.tasks.CommandTaskDefinition
 import dk.cachet.carp.analytics.domain.tasks.Literal
 import dk.cachet.carp.analytics.domain.workflow.*

@@ -267,7 +267,7 @@ class CommandPolicyTest {
         val policy = CommandPolicy(timeoutMs = 1500)
 
         // Test that it implements RunPolicy interface
-        val runPolicy: dk.cachet.carp.analytics.application.execution.RunPolicy = policy
+        val runPolicy: carp.dsp.core.application.execution.RunPolicy = policy
         assertEquals(1500, runPolicy.timeoutMs)
 
         // Test inheritance

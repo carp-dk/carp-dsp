@@ -1,7 +1,7 @@
 package carp.dsp.core.infrastructure.execution.workspace
 
-import dk.cachet.carp.analytics.application.execution.workspace.ExecutionWorkspace
-import dk.cachet.carp.analytics.application.execution.workspace.StepInfo
+import carp.dsp.core.application.execution.workspace.ExecutionWorkspace
+import carp.dsp.core.application.execution.workspace.StepInfo
 import dk.cachet.carp.common.application.UUID
 import java.nio.file.Files
 import kotlin.io.path.exists

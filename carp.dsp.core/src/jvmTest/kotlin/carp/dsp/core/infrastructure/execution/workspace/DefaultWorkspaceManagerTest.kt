@@ -2,12 +2,12 @@
 
 package carp.dsp.core.infrastructure.execution.workspace
 
-import dk.cachet.carp.analytics.application.execution.workspace.WorkspacePathFormatter.formatWorkflowName
-import dk.cachet.carp.analytics.application.plan.CommandSpec
-import dk.cachet.carp.analytics.application.plan.ExecutionPlan
-import dk.cachet.carp.analytics.application.plan.ExpandedArg
-import dk.cachet.carp.analytics.application.plan.PlannedStep
-import dk.cachet.carp.analytics.application.plan.ResolvedBindings
+import carp.dsp.core.application.execution.workspace.WorkspacePathFormatter.formatWorkflowName
+import carp.dsp.core.application.plan.CommandSpec
+import carp.dsp.core.application.plan.ExecutionPlan
+import carp.dsp.core.application.plan.ExpandedArg
+import carp.dsp.core.application.plan.PlannedStep
+import carp.dsp.core.application.plan.ResolvedBindings
 import dk.cachet.carp.analytics.domain.workflow.StepMetadata
 import dk.cachet.carp.common.application.UUID
 import java.nio.file.Files
@@ -779,7 +779,7 @@ class DefaultWorkspaceManagerTest
     {
         // Arrange
         val runId = UUID.randomUUID()
-        val fakeWorkspace = dk.cachet.carp.analytics.application.execution.workspace.ExecutionWorkspace(
+        val fakeWorkspace = carp.dsp.core.application.execution.workspace.ExecutionWorkspace(
             runId = runId,
             executionRoot = "/non/existent/path",
             workflowName = "Fake Workflow",

@@ -1,13 +1,17 @@
 package carp.dsp.core.application.environment
 
-import dk.cachet.carp.analytics.application.plan.CondaEnvironmentRef
-import dk.cachet.carp.analytics.application.plan.EnvironmentRef
-import dk.cachet.carp.analytics.application.plan.PixiEnvironmentRef
-import dk.cachet.carp.analytics.application.plan.PlanIssue
-import dk.cachet.carp.analytics.application.plan.PlanIssueSeverity
-import dk.cachet.carp.analytics.application.plan.REnvironmentRef
-import dk.cachet.carp.analytics.application.plan.SystemEnvironmentRef
+import carp.dsp.core.application.plan.CondaEnvironmentRef
+import carp.dsp.core.application.plan.EnvironmentRef
+import carp.dsp.core.application.plan.PixiEnvironmentRef
+import carp.dsp.core.application.plan.PlanIssue
+import carp.dsp.core.application.plan.PlanIssueSeverity
+import carp.dsp.core.application.plan.REnvironmentRef
+import carp.dsp.core.application.plan.SystemEnvironmentRef
+import dk.cachet.carp.analytics.domain.environment.CondaEnvironmentDefinition
 import dk.cachet.carp.analytics.domain.environment.EnvironmentDefinition
+import dk.cachet.carp.analytics.domain.environment.PixiEnvironmentDefinition
+import dk.cachet.carp.analytics.domain.environment.REnvironmentDefinition
+import dk.cachet.carp.analytics.domain.environment.SystemEnvironmentDefinition
 import dk.cachet.carp.analytics.domain.workflow.Step
 import dk.cachet.carp.common.application.UUID
 

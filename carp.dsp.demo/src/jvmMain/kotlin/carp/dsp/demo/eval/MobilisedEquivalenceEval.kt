@@ -2,6 +2,7 @@ package carp.dsp.demo.eval
 
 import carp.dsp.core.application.authoring.descriptor.CommandTaskDescriptor
 import carp.dsp.core.application.authoring.descriptor.DefinedStepDescriptor
+import carp.dsp.core.application.plan.PixiEnvironmentRef
 import carp.dsp.core.application.run.WorkflowExecutor
 import carp.dsp.core.infrastructure.execution.handlers.EnvironmentStore
 import carp.dsp.demo.io.DemoIo
@@ -9,7 +10,6 @@ import carp.dsp.demo.io.DemoRun
 import carp.dsp.demo.io.MobgapScripts
 import carp.dsp.steps.ClasspathStepLibrary
 import dk.cachet.carp.analytics.application.execution.ExecutionStatus
-import dk.cachet.carp.analytics.application.plan.PixiEnvironmentRef
 import dk.cachet.carp.common.application.UUID
 import java.io.File
 

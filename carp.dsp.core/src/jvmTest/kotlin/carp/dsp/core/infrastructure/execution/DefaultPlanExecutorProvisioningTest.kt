@@ -1,17 +1,17 @@
 package carp.dsp.core.infrastructure.execution
 
+import carp.dsp.core.application.execution.workspace.ExecutionWorkspace
+import carp.dsp.core.application.execution.workspace.StepInfo
+import carp.dsp.core.application.execution.workspace.WorkspaceManager
+import carp.dsp.core.application.plan.CommandSpec
+import carp.dsp.core.application.plan.ExecutionPlan
+import carp.dsp.core.application.plan.ExpandedArg
+import carp.dsp.core.application.plan.PlannedStep
+import carp.dsp.core.application.plan.ResolvedBindings
 import carp.dsp.core.infrastructure.execution.workspace.FileSource
 import carp.dsp.core.infrastructure.execution.workspace.WorkspaceProvisioning
 import carp.dsp.core.testing.StubArtefactStore
 import carp.dsp.core.testing.StubCommandRunner
-import dk.cachet.carp.analytics.application.execution.workspace.ExecutionWorkspace
-import dk.cachet.carp.analytics.application.execution.workspace.StepInfo
-import dk.cachet.carp.analytics.application.execution.workspace.WorkspaceManager
-import dk.cachet.carp.analytics.application.plan.CommandSpec
-import dk.cachet.carp.analytics.application.plan.ExecutionPlan
-import dk.cachet.carp.analytics.application.plan.ExpandedArg
-import dk.cachet.carp.analytics.application.plan.PlannedStep
-import dk.cachet.carp.analytics.application.plan.ResolvedBindings
 import dk.cachet.carp.analytics.domain.workflow.StepMetadata
 import dk.cachet.carp.common.application.UUID
 import java.nio.file.Files

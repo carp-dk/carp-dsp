@@ -1,8 +1,8 @@
 package carp.dsp.core.application.plan
 
-import dk.cachet.carp.analytics.application.plan.ExecutionPlan
-import dk.cachet.carp.analytics.application.plan.PlanHasher
-import dk.cachet.carp.analytics.infrastructure.serialization.CoreAnalyticsSerializer
+import carp.dsp.core.application.plan.ExecutionPlan
+import carp.dsp.core.application.plan.PlanHasher
+import carp.dsp.core.infrastructure.serialization.DspSerializer
 import kotlinx.serialization.encodeToString
 import java.security.MessageDigest
 
@@ -27,7 +27,7 @@ class SHA256PlanHasher : PlanHasher {
     }
 
     private fun canonicalizePlan(plan: ExecutionPlan): String {
-        // Serialize plan to JSON using CoreAnalyticsSerializer
-        return CoreAnalyticsSerializer.json.encodeToString(plan)
+        // Serialize plan to JSON using DspSerializer
+        return DspSerializer.json.encodeToString(plan)
     }
 }

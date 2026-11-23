@@ -1,10 +1,10 @@
 package carp.dsp.core.application.plan
 
 import carp.dsp.core.application.environment.EnvironmentRefResolver
-import dk.cachet.carp.analytics.application.plan.ExecutionPlan
-import dk.cachet.carp.analytics.application.plan.ExecutionPlanner
-import dk.cachet.carp.analytics.application.plan.PlanIssue
-import dk.cachet.carp.analytics.application.plan.PlannedStep
+import carp.dsp.core.application.plan.ExecutionPlan
+import carp.dsp.core.application.plan.ExecutionPlanner
+import carp.dsp.core.application.plan.PlanIssue
+import carp.dsp.core.application.plan.PlannedStep
 import dk.cachet.carp.analytics.domain.workflow.Step
 import dk.cachet.carp.analytics.domain.workflow.Workflow
 import dk.cachet.carp.analytics.domain.workflow.WorkflowDefinition

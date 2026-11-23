@@ -4,9 +4,9 @@ import carp.dsp.core.application.authoring.mapper.WorkflowDescriptorImporter
 import carp.dsp.core.application.authoring.validation.WorkflowLinter
 import carp.dsp.core.application.plan.DefaultExecutionPlanner
 import carp.dsp.core.application.plan.DependencyGraphBuilder
+import carp.dsp.core.application.plan.PlanIssueSeverity
 import carp.dsp.core.infrastructure.serialization.WorkflowYamlCodec
 import carp.dsp.demo.io.DemoIo
-import dk.cachet.carp.analytics.application.plan.PlanIssueSeverity
 import dk.cachet.carp.analytics.domain.workflow.Step
 import dk.cachet.carp.common.application.UUID
 

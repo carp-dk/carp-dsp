@@ -147,7 +147,7 @@ data class RTaskDescriptor(
 /**
  * Descriptor for an operation executed inside the CARP-DSP host process.
  *
- * Maps to [dk.cachet.carp.analytics.application.plan.InTasksRun] at plan time.
+ * Maps to [carp.dsp.core.application.plan.InTasksRun] at plan time.
  *
  * @property id Optional stable UUID. Omit in authored YAML; the importer generates one.
  * @property operationId Registered operation identifier (must not be blank).

@@ -1,6 +1,6 @@
 package carp.dsp.core.infrastructure.execution
 
-import dk.cachet.carp.analytics.application.plan.EnvironmentRef
+import carp.dsp.core.application.plan.EnvironmentRef
 
 /**
  * Command generation from environment template.

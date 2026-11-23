@@ -1,5 +1,6 @@
 package carp.dsp.core.application.environment
 
+import dk.cachet.carp.analytics.domain.environment.CondaEnvironmentDefinition
 import dk.cachet.carp.common.application.UUID
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.json.Json
@@ -383,7 +384,7 @@ class CondaEnvironmentTest {
         // Test that the companion serializer is properly generated and accessible
         val serializer = CondaEnvironmentDefinition.serializer()
         assertNotNull(serializer)
-        assertEquals("carp.dsp.core.application.environment.CondaEnvironmentDefinition", serializer.descriptor.serialName)
+        assertEquals("dk.cachet.carp.analytics.domain.environment.CondaEnvironmentDefinition", serializer.descriptor.serialName)
     }
 
     @Test

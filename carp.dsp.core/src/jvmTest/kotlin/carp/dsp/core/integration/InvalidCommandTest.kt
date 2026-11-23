@@ -1,10 +1,10 @@
 package carp.dsp.core.integration
 
 import carp.dsp.core.application.authoring.mapper.WorkflowDescriptorImporter
+import carp.dsp.core.application.plan.ExecutionPlan
 import dk.cachet.carp.analytics.application.execution.ExecutionIssueKind
 import dk.cachet.carp.analytics.application.execution.ExecutionStatus
 import dk.cachet.carp.analytics.application.execution.FailureKind
-import dk.cachet.carp.analytics.application.plan.ExecutionPlan
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals

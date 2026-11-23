@@ -1,7 +1,7 @@
 package carp.dsp.demo.io
 
-import dk.cachet.carp.analytics.application.execution.workspace.WorkspacePathFormatter
-import dk.cachet.carp.analytics.application.plan.ExecutionPlan
+import carp.dsp.core.application.execution.workspace.WorkspacePathFormatter
+import carp.dsp.core.application.plan.ExecutionPlan
 import dk.cachet.carp.common.application.UUID
 import java.nio.file.Path
 import kotlin.io.path.createDirectories

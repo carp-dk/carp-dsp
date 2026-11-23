@@ -1,6 +1,6 @@
 package carp.dsp.core.application.plan
 
-import dk.cachet.carp.analytics.application.plan.PlanIssueSeverity
+import carp.dsp.core.application.plan.PlanIssueSeverity
 import dk.cachet.carp.analytics.domain.data.FileFormat
 import dk.cachet.carp.analytics.domain.data.FileLocation
 import dk.cachet.carp.analytics.domain.data.InputDataSpec
@@ -309,7 +309,7 @@ class ProtocolCouplingValidatorTest
         return WorkflowDefinition( workflow = workflow, environments = mapOf( environment.id to environment ) )
     }
 
-    private fun protocolIssues( issues: List<dk.cachet.carp.analytics.application.plan.PlanIssue> ) =
+    private fun protocolIssues( issues: List<carp.dsp.core.application.plan.PlanIssue> ) =
         issues.filter { it.code.startsWith( "PROTOCOL_" ) }
 
     @Test

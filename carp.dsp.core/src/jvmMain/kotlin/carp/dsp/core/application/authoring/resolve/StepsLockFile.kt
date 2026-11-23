@@ -1,6 +1,7 @@
 package carp.dsp.core.application.authoring.resolve
 
 import com.charleskorn.kaml.Yaml
+import dk.cachet.carp.analytics.domain.workflow.StepsLock
 import java.io.File
 
 /**

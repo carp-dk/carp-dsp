@@ -1,6 +1,6 @@
 package carp.dsp.core.application.execution
 
-import dk.cachet.carp.analytics.application.execution.RunPolicy
+import carp.dsp.core.application.execution.RunPolicy
 import kotlinx.serialization.Serializable
 import java.nio.file.Path
 

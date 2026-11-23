@@ -1,10 +1,10 @@
 package carp.dsp.core.infrastructure.execution
 
-import dk.cachet.carp.analytics.application.execution.RunPolicy
-import dk.cachet.carp.analytics.application.plan.CommandSpec
-import dk.cachet.carp.analytics.application.plan.ExpandedArg
-import dk.cachet.carp.analytics.application.runtime.CommandResult
-import dk.cachet.carp.analytics.application.runtime.CommandRunner
+import carp.dsp.core.application.execution.RunPolicy
+import carp.dsp.core.application.plan.CommandSpec
+import carp.dsp.core.application.plan.ExpandedArg
+import carp.dsp.core.application.runtime.CommandResult
+import carp.dsp.core.application.runtime.CommandRunner
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test

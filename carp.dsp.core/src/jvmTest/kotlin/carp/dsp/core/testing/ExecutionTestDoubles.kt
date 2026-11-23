@@ -1,19 +1,19 @@
 package carp.dsp.core.testing
 
-import dk.cachet.carp.analytics.application.execution.ArtefactMetadata
-import dk.cachet.carp.analytics.application.execution.ArtefactStore
+import carp.dsp.core.application.execution.ArtefactMetadata
+import carp.dsp.core.application.execution.ArtefactStore
+import carp.dsp.core.application.execution.RunPolicy
+import carp.dsp.core.application.execution.workspace.ExecutionWorkspace
+import carp.dsp.core.application.execution.workspace.StepInfo
+import carp.dsp.core.application.execution.workspace.WorkspaceManager
+import carp.dsp.core.application.plan.CommandSpec
+import carp.dsp.core.application.plan.EnvironmentRef
+import carp.dsp.core.application.plan.ExecutionPlan
+import carp.dsp.core.application.runtime.CommandResult
+import carp.dsp.core.application.runtime.CommandRunner
+import carp.dsp.core.infrastructure.execution.EnvironmentOrchestrator
 import dk.cachet.carp.analytics.application.execution.ProducedOutputRef
 import dk.cachet.carp.analytics.application.execution.ResourceRef
-import dk.cachet.carp.analytics.application.execution.RunPolicy
-import dk.cachet.carp.analytics.application.execution.workspace.ExecutionWorkspace
-import dk.cachet.carp.analytics.application.execution.workspace.StepInfo
-import dk.cachet.carp.analytics.application.execution.workspace.WorkspaceManager
-import dk.cachet.carp.analytics.application.plan.CommandSpec
-import dk.cachet.carp.analytics.application.plan.EnvironmentRef
-import dk.cachet.carp.analytics.application.plan.ExecutionPlan
-import dk.cachet.carp.analytics.application.runtime.CommandResult
-import dk.cachet.carp.analytics.application.runtime.CommandRunner
-import dk.cachet.carp.analytics.infrastructure.execution.EnvironmentOrchestrator
 import dk.cachet.carp.common.application.UUID
 
 

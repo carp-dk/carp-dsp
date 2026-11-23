@@ -1,8 +1,8 @@
 package carp.dsp.core.infrastructure.execution.handlers
 
-import dk.cachet.carp.analytics.application.plan.PixiEnvironmentRef
-import dk.cachet.carp.analytics.application.plan.REnvironmentRef
-import dk.cachet.carp.analytics.application.plan.SystemEnvironmentRef
+import carp.dsp.core.application.plan.PixiEnvironmentRef
+import carp.dsp.core.application.plan.REnvironmentRef
+import carp.dsp.core.application.plan.SystemEnvironmentRef
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -47,7 +47,7 @@ class EnvironmentStoreTest {
         renvLockFile = lock,
     )
 
-    private fun directoryOf(ref: dk.cachet.carp.analytics.application.plan.EnvironmentRef) =
+    private fun directoryOf(ref: carp.dsp.core.application.plan.EnvironmentRef) =
         EnvironmentStore.resolve(ref)!!.directory
 
     // ── Identity ──────────────────────────────────────────────────────────────

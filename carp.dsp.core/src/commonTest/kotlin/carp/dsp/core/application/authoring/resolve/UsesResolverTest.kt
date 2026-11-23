@@ -10,6 +10,8 @@ import carp.dsp.core.application.authoring.descriptor.StepDescriptor
 import carp.dsp.core.application.authoring.descriptor.StepOutputInputSource
 import carp.dsp.core.application.authoring.descriptor.WorkflowDescriptor
 import carp.dsp.core.application.authoring.descriptor.WorkflowMetadataDescriptor
+import dk.cachet.carp.analytics.domain.workflow.LockedStep
+import dk.cachet.carp.analytics.domain.workflow.StepsLock
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith

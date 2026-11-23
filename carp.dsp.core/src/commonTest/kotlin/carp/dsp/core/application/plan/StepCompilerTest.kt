@@ -1,6 +1,5 @@
 package carp.dsp.core.application.plan
 
-import dk.cachet.carp.analytics.application.plan.*
 import dk.cachet.carp.analytics.domain.data.FileFormat
 import dk.cachet.carp.analytics.domain.data.FileLocation
 import dk.cachet.carp.analytics.domain.data.InputDataSpec

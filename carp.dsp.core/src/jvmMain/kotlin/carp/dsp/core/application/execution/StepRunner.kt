@@ -1,9 +1,9 @@
 package carp.dsp.core.application.execution
 
-import dk.cachet.carp.analytics.application.execution.RunPolicy
+import carp.dsp.core.application.execution.RunPolicy
+import carp.dsp.core.application.execution.workspace.ExecutionWorkspace
+import carp.dsp.core.application.plan.PlannedStep
 import dk.cachet.carp.analytics.application.execution.StepRunResult
-import dk.cachet.carp.analytics.application.execution.workspace.ExecutionWorkspace
-import dk.cachet.carp.analytics.application.plan.PlannedStep
 
 
 /**

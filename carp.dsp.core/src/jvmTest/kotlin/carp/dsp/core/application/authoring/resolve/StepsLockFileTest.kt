@@ -1,5 +1,7 @@
 package carp.dsp.core.application.authoring.resolve
 
+import dk.cachet.carp.analytics.domain.workflow.LockedStep
+import dk.cachet.carp.analytics.domain.workflow.StepsLock
 import java.nio.file.Files
 import kotlin.test.Test
 import kotlin.test.assertEquals

@@ -1,9 +1,9 @@
 package carp.dsp.core.infrastructure.execution
 
-import dk.cachet.carp.analytics.application.plan.CondaEnvironmentRef
-import dk.cachet.carp.analytics.application.plan.PixiEnvironmentRef
-import dk.cachet.carp.analytics.application.plan.SystemEnvironmentRef
-import dk.cachet.carp.analytics.infrastructure.execution.*
+import carp.dsp.core.application.plan.CondaEnvironmentRef
+import carp.dsp.core.application.plan.PixiEnvironmentRef
+import carp.dsp.core.application.plan.SystemEnvironmentRef
+import dk.cachet.carp.analytics.application.execution.*
 import java.nio.file.Files
 import kotlin.test.*
 import kotlin.time.Clock

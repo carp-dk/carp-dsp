@@ -1,6 +1,6 @@
 package carp.dsp.core.infrastructure.execution.handlers
 
-import dk.cachet.carp.analytics.application.plan.PixiEnvironmentRef
+import carp.dsp.core.application.plan.PixiEnvironmentRef
 import java.nio.file.Files
 import kotlin.io.path.createDirectories
 import kotlin.io.path.exists

@@ -1,6 +1,5 @@
 package carp.dsp.core.application.plan
 
-import dk.cachet.carp.analytics.application.plan.*
 import dk.cachet.carp.analytics.domain.data.*
 import dk.cachet.carp.analytics.domain.tasks.TaskDefinition
 import dk.cachet.carp.analytics.domain.workflow.Step

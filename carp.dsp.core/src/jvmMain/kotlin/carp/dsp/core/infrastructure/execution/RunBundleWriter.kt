@@ -1,10 +1,10 @@
 package carp.dsp.core.infrastructure.execution
 
+import carp.dsp.core.application.plan.ExecutionPlan
+import carp.dsp.core.infrastructure.serialization.DspSerializer
 import dk.cachet.carp.analytics.application.execution.ExecutionReport
 import dk.cachet.carp.analytics.application.execution.ExecutionStatus
-import dk.cachet.carp.analytics.application.plan.ExecutionPlan
 import dk.cachet.carp.analytics.domain.data.FileLocation
-import dk.cachet.carp.analytics.infrastructure.serialization.CoreAnalyticsSerializer
 import dk.cachet.carp.common.infrastructure.serialization.createDefaultJSON
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
@@ -46,7 +46,7 @@ internal object RunBundleWriter
     private val WORKFLOW_TYPES = listOf( "File", "SoftwareSourceCode", "ComputationalWorkflow" )
 
     // CARP's default JSON plus the analytics types (a plan's task runs are polymorphic).
-    private val json = Json( createDefaultJSON( CoreAnalyticsSerializer.module ) ) {
+    private val json = Json( createDefaultJSON( DspSerializer.module ) ) {
         prettyPrint = true
         encodeDefaults = true
     }

@@ -1,6 +1,6 @@
 package carp.dsp.core.infrastructure.execution
 
-import dk.cachet.carp.analytics.application.plan.ExecutionPlan
+import carp.dsp.core.application.plan.ExecutionPlan
 import dk.cachet.carp.common.application.UUID
 
 /**

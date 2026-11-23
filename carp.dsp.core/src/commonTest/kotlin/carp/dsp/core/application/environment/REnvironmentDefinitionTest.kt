@@ -1,5 +1,6 @@
 package carp.dsp.core.application.environment
 
+import dk.cachet.carp.analytics.domain.environment.REnvironmentDefinition
 import dk.cachet.carp.common.application.UUID
 import org.junit.Test
 import kotlin.test.assertEquals

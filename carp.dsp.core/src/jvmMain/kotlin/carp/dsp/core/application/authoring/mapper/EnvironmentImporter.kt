@@ -1,13 +1,13 @@
 package carp.dsp.core.application.authoring.mapper
 
 import carp.dsp.core.application.authoring.descriptor.EnvironmentDescriptor
-import carp.dsp.core.application.environment.CondaEnvironmentDefinition
-import carp.dsp.core.application.environment.DockerEnvironmentDefinition
-import carp.dsp.core.application.environment.PixiEnvironmentDefinition
-import carp.dsp.core.application.environment.REnvironmentDefinition
-import carp.dsp.core.application.environment.SystemEnvironmentDefinition
 import dk.cachet.carp.analytics.application.exceptions.UnsupportedEnvironmentKindException
+import dk.cachet.carp.analytics.domain.environment.CondaEnvironmentDefinition
+import dk.cachet.carp.analytics.domain.environment.DockerEnvironmentDefinition
 import dk.cachet.carp.analytics.domain.environment.EnvironmentDefinition
+import dk.cachet.carp.analytics.domain.environment.PixiEnvironmentDefinition
+import dk.cachet.carp.analytics.domain.environment.REnvironmentDefinition
+import dk.cachet.carp.analytics.domain.environment.SystemEnvironmentDefinition
 import dk.cachet.carp.common.application.UUID
 
 /**

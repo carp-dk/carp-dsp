@@ -1,12 +1,12 @@
 package carp.dsp.core.application.plan
 
-import dk.cachet.carp.analytics.application.plan.CommandSpec
-import dk.cachet.carp.analytics.application.plan.ExpandedArg
-import dk.cachet.carp.analytics.application.plan.PlanIssue
-import dk.cachet.carp.analytics.application.plan.PlanIssueSeverity
-import dk.cachet.carp.analytics.application.plan.PlannedStep
-import dk.cachet.carp.analytics.application.plan.ResolvedBindings
-import dk.cachet.carp.analytics.application.plan.TasksRun
+import carp.dsp.core.application.plan.CommandSpec
+import carp.dsp.core.application.plan.ExpandedArg
+import carp.dsp.core.application.plan.PlanIssue
+import carp.dsp.core.application.plan.PlanIssueSeverity
+import carp.dsp.core.application.plan.PlannedStep
+import carp.dsp.core.application.plan.ResolvedBindings
+import carp.dsp.core.application.plan.TasksRun
 import dk.cachet.carp.analytics.domain.tasks.CommandTaskDefinition
 import dk.cachet.carp.analytics.domain.tasks.Module
 import dk.cachet.carp.analytics.domain.tasks.PythonTaskDefinition

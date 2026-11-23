@@ -1,8 +1,8 @@
 package carp.dsp.core.infrastructure.execution
 
 
-import dk.cachet.carp.analytics.application.plan.CondaEnvironmentRef
-import dk.cachet.carp.analytics.infrastructure.execution.EnvironmentMetadata
+import carp.dsp.core.application.plan.CondaEnvironmentRef
+import carp.dsp.core.infrastructure.execution.EnvironmentMetadata
 import java.nio.file.Files
 import kotlin.io.path.ExperimentalPathApi
 import kotlin.io.path.deleteRecursively

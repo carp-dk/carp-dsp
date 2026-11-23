@@ -1,9 +1,9 @@
 package carp.dsp.core.infrastructure.execution.handlers
 
+import carp.dsp.core.application.plan.CondaEnvironmentRef
+import carp.dsp.core.application.plan.PixiEnvironmentRef
 import carp.dsp.core.testing.MockCommandRunner
 import dk.cachet.carp.analytics.application.exceptions.EnvironmentSetupException
-import dk.cachet.carp.analytics.application.plan.CondaEnvironmentRef
-import dk.cachet.carp.analytics.application.plan.PixiEnvironmentRef
 import java.io.IOException
 import kotlin.test.*
 

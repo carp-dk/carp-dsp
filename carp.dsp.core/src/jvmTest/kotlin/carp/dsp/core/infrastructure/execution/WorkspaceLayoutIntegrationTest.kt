@@ -1,14 +1,14 @@
 package carp.dsp.core.infrastructure.execution
 
+import carp.dsp.core.application.plan.CommandSpec
+import carp.dsp.core.application.plan.ExecutionPlan
+import carp.dsp.core.application.plan.ExpandedArg
+import carp.dsp.core.application.plan.PlannedStep
+import carp.dsp.core.application.plan.ResolvedBindings
+import carp.dsp.core.application.plan.SystemEnvironmentRef
 import carp.dsp.core.infrastructure.execution.workspace.DefaultWorkspaceManager
-import dk.cachet.carp.analytics.application.plan.CommandSpec
-import dk.cachet.carp.analytics.application.plan.ExecutionPlan
-import dk.cachet.carp.analytics.application.plan.ExpandedArg
-import dk.cachet.carp.analytics.application.plan.PlannedStep
-import dk.cachet.carp.analytics.application.plan.ResolvedBindings
-import dk.cachet.carp.analytics.application.plan.SystemEnvironmentRef
+import carp.dsp.core.infrastructure.serialization.DspSerializer
 import dk.cachet.carp.analytics.domain.workflow.StepMetadata
-import dk.cachet.carp.analytics.infrastructure.serialization.CoreAnalyticsSerializer
 import dk.cachet.carp.common.application.UUID
 import java.nio.file.Files
 import java.nio.file.Path
@@ -135,8 +135,8 @@ class WorkspaceLayoutIntegrationTest {
         val plan1 = createPlanA()
 
         // Act: Serialize and deserialize the plan
-        val serializedPlan = CoreAnalyticsSerializer.json.encodeToString(ExecutionPlan.serializer(), plan1)
-        val plan2 = CoreAnalyticsSerializer.json.decodeFromString(ExecutionPlan.serializer(), serializedPlan)
+        val serializedPlan = DspSerializer.json.encodeToString(ExecutionPlan.serializer(), plan1)
+        val plan2 = DspSerializer.json.decodeFromString(ExecutionPlan.serializer(), serializedPlan)
 
         // Create workspaces from original and deserialized plans
         val ws1 = workspaceManager.create(plan1, fixedRunId1)

@@ -1,7 +1,7 @@
 package carp.dsp.core.infrastructure.runtime.command
 
-import dk.cachet.carp.analytics.application.plan.CommandSpec
-import dk.cachet.carp.analytics.application.plan.ExpandedArg
+import carp.dsp.core.application.plan.CommandSpec
+import carp.dsp.core.application.plan.ExpandedArg
 
 /**
  * Pure builder for conda-related commands.

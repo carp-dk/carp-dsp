@@ -1,8 +1,12 @@
 package carp.dsp.core.infrastructure.execution
 
+import carp.dsp.core.application.execution.ArtefactMetadata
+import carp.dsp.core.application.execution.ArtefactStore
+import carp.dsp.core.application.execution.ContentTypeDetector
+import carp.dsp.core.application.execution.ExtensionBasedContentTypeDetector
+import carp.dsp.core.application.plan.PlannedStep
+import carp.dsp.core.application.plan.ResolvedOutput
 import dk.cachet.carp.analytics.application.execution.*
-import dk.cachet.carp.analytics.application.plan.PlannedStep
-import dk.cachet.carp.analytics.application.plan.ResolvedOutput
 import dk.cachet.carp.analytics.domain.data.*
 import java.nio.file.Files
 import java.nio.file.Path

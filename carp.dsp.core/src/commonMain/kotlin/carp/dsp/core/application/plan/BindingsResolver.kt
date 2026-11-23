@@ -1,6 +1,6 @@
 package carp.dsp.core.application.plan
 
-import dk.cachet.carp.analytics.application.plan.*
+import carp.dsp.core.application.execution.workspace.resolve
 import dk.cachet.carp.analytics.domain.data.FileLocation
 import dk.cachet.carp.analytics.domain.data.InputDataSpec
 import dk.cachet.carp.analytics.domain.workflow.Step

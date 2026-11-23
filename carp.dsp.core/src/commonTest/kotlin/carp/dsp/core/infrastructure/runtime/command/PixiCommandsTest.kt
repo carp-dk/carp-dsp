@@ -1,7 +1,7 @@
 package carp.dsp.core.infrastructure.runtime.command
 
-import carp.dsp.core.application.environment.PixiEnvironmentDefinition
-import dk.cachet.carp.analytics.application.plan.ExpandedArg
+import carp.dsp.core.application.plan.ExpandedArg
+import dk.cachet.carp.analytics.domain.environment.PixiEnvironmentDefinition
 import dk.cachet.carp.common.application.UUID
 import kotlin.test.Test
 import kotlin.test.assertEquals

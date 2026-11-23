@@ -1,6 +1,6 @@
 package carp.dsp.core.infrastructure.execution.workspace
 
-import dk.cachet.carp.analytics.application.execution.workspace.ExecutionWorkspace
+import carp.dsp.core.application.execution.workspace.ExecutionWorkspace
 import dk.cachet.carp.common.application.UUID
 import io.github.oshai.kotlinlogging.KotlinLogging
 import java.nio.file.Files

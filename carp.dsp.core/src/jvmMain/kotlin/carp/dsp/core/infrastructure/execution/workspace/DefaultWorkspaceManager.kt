@@ -1,10 +1,10 @@
 package carp.dsp.core.infrastructure.execution.workspace
 
-import dk.cachet.carp.analytics.application.execution.workspace.ExecutionWorkspace
-import dk.cachet.carp.analytics.application.execution.workspace.StepInfo
-import dk.cachet.carp.analytics.application.execution.workspace.WorkspaceManager
-import dk.cachet.carp.analytics.application.execution.workspace.WorkspacePathFormatter
-import dk.cachet.carp.analytics.application.plan.ExecutionPlan
+import carp.dsp.core.application.execution.workspace.ExecutionWorkspace
+import carp.dsp.core.application.execution.workspace.StepInfo
+import carp.dsp.core.application.execution.workspace.WorkspaceManager
+import carp.dsp.core.application.execution.workspace.WorkspacePathFormatter
+import carp.dsp.core.application.plan.ExecutionPlan
 import dk.cachet.carp.common.application.UUID
 import java.io.IOException
 import java.nio.file.Path

@@ -1,7 +1,7 @@
 package carp.dsp.core.infrastructure.execution
 
-import dk.cachet.carp.analytics.application.plan.ExpandedArg
-import dk.cachet.carp.analytics.application.plan.ResolvedBindings
+import carp.dsp.core.application.plan.ExpandedArg
+import carp.dsp.core.application.plan.ResolvedBindings
 import dk.cachet.carp.analytics.domain.data.*
 import dk.cachet.carp.common.application.UUID
 

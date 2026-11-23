@@ -211,7 +211,7 @@ internal object EnvironmentExporter
         {
             "CondaEnvironmentDefinition" ->
             {
-                ( env as? carp.dsp.core.application.environment.CondaEnvironmentDefinition )?.let {
+                ( env as? dk.cachet.carp.analytics.domain.environment.CondaEnvironmentDefinition )?.let {
                     baseSpec["pythonVersion"] = listOf( it.pythonVersion )
                     baseSpec["channels"] = it.channels
                 }
@@ -219,7 +219,7 @@ internal object EnvironmentExporter
             }
             "PixiEnvironmentDefinition" ->
             {
-                ( env as? carp.dsp.core.application.environment.PixiEnvironmentDefinition )?.let {
+                ( env as? dk.cachet.carp.analytics.domain.environment.PixiEnvironmentDefinition )?.let {
                     baseSpec["pythonVersion"] = listOf( it.pythonVersion )
                     baseSpec["channels"] = it.channels
                     it.lockFile?.let { lock -> baseSpec["lockFile"] = listOf( lock ) }
@@ -229,7 +229,7 @@ internal object EnvironmentExporter
             "SystemEnvironmentDefinition" -> "system" to baseSpec
             "DockerEnvironmentDefinition" ->
             {
-                ( env as? carp.dsp.core.application.environment.DockerEnvironmentDefinition )?.let {
+                ( env as? dk.cachet.carp.analytics.domain.environment.DockerEnvironmentDefinition )?.let {
                     baseSpec["image"] = listOf( it.image )
                 }
                 "docker" to baseSpec

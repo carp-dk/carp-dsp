@@ -10,8 +10,8 @@ import carp.dsp.core.application.authoring.resolve.StepCertificationFile
 import carp.dsp.core.application.authoring.resolve.StepContentHash
 import carp.dsp.core.application.authoring.validation.WorkflowLinter
 import carp.dsp.core.application.plan.DefaultExecutionPlanner
+import carp.dsp.core.application.plan.PlanIssueSeverity
 import carp.dsp.core.infrastructure.serialization.WorkflowYamlCodec
-import dk.cachet.carp.analytics.application.plan.PlanIssueSeverity
 import dk.cachet.carp.analytics.domain.validation.ValidationSeverity
 import dk.cachet.carp.common.application.UUID
 import java.io.File

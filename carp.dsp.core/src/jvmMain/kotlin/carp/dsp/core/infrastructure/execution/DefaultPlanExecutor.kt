@@ -1,7 +1,18 @@
 package carp.dsp.core.infrastructure.execution
 
+import carp.dsp.core.application.execution.ArtefactStore
+import carp.dsp.core.application.execution.DefaultRunPolicy
 import carp.dsp.core.application.execution.EnvironmentOutcome
 import carp.dsp.core.application.execution.ExecutionLogger
+import carp.dsp.core.application.execution.PlanExecutor
+import carp.dsp.core.application.execution.RunPolicy
+import carp.dsp.core.application.execution.workspace.ExecutionWorkspace
+import carp.dsp.core.application.execution.workspace.WorkspaceManager
+import carp.dsp.core.application.plan.*
+import carp.dsp.core.application.runtime.CommandRunner
+import carp.dsp.core.infrastructure.execution.EnvironmentConfig
+import carp.dsp.core.infrastructure.execution.EnvironmentOrchestrator
+import carp.dsp.core.infrastructure.execution.SetupTiming
 import carp.dsp.core.infrastructure.execution.handlers.EnvironmentResolution
 import carp.dsp.core.infrastructure.execution.handlers.EnvironmentStore
 import carp.dsp.core.infrastructure.execution.workspace.WorkspaceProvisioner
@@ -9,15 +20,8 @@ import carp.dsp.core.infrastructure.execution.workspace.WorkspaceProvisioning
 import carp.dsp.core.infrastructure.runtime.JvmCommandRunner
 import dk.cachet.carp.analytics.application.exceptions.*
 import dk.cachet.carp.analytics.application.execution.*
-import dk.cachet.carp.analytics.application.execution.workspace.ExecutionWorkspace
-import dk.cachet.carp.analytics.application.execution.workspace.WorkspaceManager
-import dk.cachet.carp.analytics.application.plan.*
-import dk.cachet.carp.analytics.application.runtime.CommandRunner
+import dk.cachet.carp.analytics.application.execution.EnvironmentExecutionLogs
 import dk.cachet.carp.analytics.domain.workflow.StepMetadata
-import dk.cachet.carp.analytics.infrastructure.execution.EnvironmentConfig
-import dk.cachet.carp.analytics.infrastructure.execution.EnvironmentExecutionLogs
-import dk.cachet.carp.analytics.infrastructure.execution.EnvironmentOrchestrator
-import dk.cachet.carp.analytics.infrastructure.execution.SetupTiming
 import dk.cachet.carp.common.application.UUID
 import io.github.oshai.kotlinlogging.KotlinLogging
 import java.nio.file.Files

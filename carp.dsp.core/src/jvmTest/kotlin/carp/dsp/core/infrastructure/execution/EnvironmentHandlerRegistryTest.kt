@@ -1,13 +1,13 @@
 package carp.dsp.core.infrastructure.execution
 
+import carp.dsp.core.application.plan.CondaEnvironmentRef
+import carp.dsp.core.application.plan.PixiEnvironmentRef
+import carp.dsp.core.application.plan.REnvironmentRef
+import carp.dsp.core.application.plan.SystemEnvironmentRef
 import carp.dsp.core.infrastructure.execution.handlers.CondaEnvironmentHandler
 import carp.dsp.core.infrastructure.execution.handlers.PixiEnvironmentHandler
 import carp.dsp.core.infrastructure.execution.handlers.REnvironmentHandler
 import carp.dsp.core.infrastructure.execution.handlers.SystemEnvironmentHandler
-import dk.cachet.carp.analytics.application.plan.CondaEnvironmentRef
-import dk.cachet.carp.analytics.application.plan.PixiEnvironmentRef
-import dk.cachet.carp.analytics.application.plan.REnvironmentRef
-import dk.cachet.carp.analytics.application.plan.SystemEnvironmentRef
 import kotlin.test.Test
 import kotlin.test.assertIs
 

@@ -10,6 +10,8 @@ import carp.dsp.core.application.authoring.descriptor.RTaskDescriptor
 import carp.dsp.core.application.authoring.descriptor.ReferencedStepDescriptor
 import carp.dsp.core.application.authoring.descriptor.TaskDescriptor
 import carp.dsp.core.application.authoring.descriptor.WorkflowDescriptor
+import dk.cachet.carp.analytics.domain.workflow.LockedStep
+import dk.cachet.carp.analytics.domain.workflow.StepsLock
 
 /**
  * Thrown when a `uses:` reference cannot be resolved against the library.

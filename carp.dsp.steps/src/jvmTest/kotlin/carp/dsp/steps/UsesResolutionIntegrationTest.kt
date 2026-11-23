@@ -4,8 +4,8 @@ import carp.dsp.core.application.authoring.descriptor.DefinedStepDescriptor
 import carp.dsp.core.application.authoring.mapper.WorkflowDescriptorImporter
 import carp.dsp.core.application.authoring.resolve.UsesResolver
 import carp.dsp.core.application.plan.DefaultExecutionPlanner
+import carp.dsp.core.application.plan.PlanIssueSeverity
 import carp.dsp.core.infrastructure.serialization.WorkflowYamlCodec
-import dk.cachet.carp.analytics.application.plan.PlanIssueSeverity
 import dk.cachet.carp.common.application.UUID
 import kotlin.test.Test
 import kotlin.test.assertEquals
