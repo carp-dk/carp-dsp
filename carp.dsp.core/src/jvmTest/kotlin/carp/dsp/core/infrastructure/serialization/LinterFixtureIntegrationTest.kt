@@ -1,6 +1,7 @@
 package carp.dsp.core.infrastructure.serialization
 
 import carp.dsp.core.application.authoring.descriptor.*
+import carp.dsp.core.application.authoring.validation.LintCode
 import carp.dsp.core.application.authoring.validation.LinterConfiguration
 import carp.dsp.core.application.authoring.validation.WorkflowLinter
 import dk.cachet.carp.analytics.domain.validation.ValidationErrorCode
@@ -68,7 +69,7 @@ class LinterFixtureIntegrationTest {
         assertFalse(result.isValid)
 
         val namingErrors = result.issues.filter {
-            it.code == ValidationErrorCode.NAMING_CONVENTION_VIOLATION
+            it.code == LintCode.NAMING_CONVENTION_VIOLATION.name
         }
         assertTrue(
             namingErrors.isNotEmpty(),
@@ -90,7 +91,7 @@ class LinterFixtureIntegrationTest {
         val result = linter.lint(descriptor, LinterConfiguration.STRICT)
 
         val metadataErrors = result.issues.filter {
-            it.code == ValidationErrorCode.MISSING_METADATA
+            it.code == LintCode.MISSING_METADATA.name
         }
         assertTrue(
             metadataErrors.isNotEmpty(),
@@ -116,7 +117,7 @@ class LinterFixtureIntegrationTest {
         val result = linter.lint(descriptor, LinterConfiguration.STRICT)
 
         val unusedErrors = result.issues.filter {
-            it.code == ValidationErrorCode.UNUSED_ENVIRONMENT
+            it.code == LintCode.UNUSED_ENVIRONMENT.name
         }
         assertTrue(
             unusedErrors.isNotEmpty(),
@@ -140,7 +141,7 @@ class LinterFixtureIntegrationTest {
         val result = linter.lint(descriptor, config)
 
         val lengthWarnings = result.issues.filter {
-            it.code == ValidationErrorCode.WORKFLOW_TOO_LONG
+            it.code == LintCode.WORKFLOW_TOO_LONG.name
         }
         assertTrue(lengthWarnings.isNotEmpty(), "Should warn about workflow length")
 
@@ -160,7 +161,7 @@ class LinterFixtureIntegrationTest {
         val result = linter.lint(descriptor, LinterConfiguration.LENIENT)
 
         val namingErrors = result.issues.filter {
-            it.code == ValidationErrorCode.NAMING_CONVENTION_VIOLATION
+            it.code == LintCode.NAMING_CONVENTION_VIOLATION.name
         }
         assertTrue(namingErrors.isEmpty(), "Lenient config should skip naming checks")
     }
@@ -172,14 +173,14 @@ class LinterFixtureIntegrationTest {
         // With default config (not required)
         val resultDefault = linter.lint(descriptor, LinterConfiguration.DEFAULT)
         val errorsDefault = resultDefault.issues.filter {
-            it.code == ValidationErrorCode.MISSING_METADATA
+            it.code == LintCode.MISSING_METADATA.name
         }
         assertTrue(errorsDefault.isEmpty(), "Default config should not require descriptions")
 
         // With strict config (required)
         val resultStrict = linter.lint(descriptor, LinterConfiguration.STRICT)
         val errorsStrict = resultStrict.issues.filter {
-            it.code == ValidationErrorCode.MISSING_METADATA
+            it.code == LintCode.MISSING_METADATA.name
         }
         assertTrue(errorsStrict.isNotEmpty(), "Strict config should require descriptions")
     }
@@ -195,7 +196,7 @@ class LinterFixtureIntegrationTest {
         )
         val resultWarning = linter.lint(descriptor, configWarning)
         val warningIssues = resultWarning.issues.filter {
-            it.code == ValidationErrorCode.MISSING_METADATA
+            it.code == LintCode.MISSING_METADATA.name
         }
         warningIssues.forEach { issue ->
             assertEquals(ValidationSeverity.WARNING, issue.severity)
@@ -208,7 +209,7 @@ class LinterFixtureIntegrationTest {
         )
         val resultError = linter.lint(descriptor, configError)
         val errorIssues = resultError.issues.filter {
-            it.code == ValidationErrorCode.MISSING_METADATA
+            it.code == LintCode.MISSING_METADATA.name
         }
         errorIssues.forEach { issue ->
             assertEquals(ValidationSeverity.ERROR, issue.severity)
@@ -291,17 +292,17 @@ class LinterFixtureIntegrationTest {
         // Verify we're hitting multiple rule types
         val hasStructuralErrors = codes.any { code ->
             code in listOf(
-                ValidationErrorCode.WORKFLOW_STEP_ID_DUPLICATE,
-                ValidationErrorCode.WORKFLOW_MISSING_ENVIRONMENT
+                ValidationErrorCode.WORKFLOW_STEP_ID_DUPLICATE.name,
+                ValidationErrorCode.WORKFLOW_MISSING_ENVIRONMENT.name
             )
         }
 
         val hasStyleWarnings = codes.any { code ->
             code in listOf(
-                ValidationErrorCode.NAMING_CONVENTION_VIOLATION,
-                ValidationErrorCode.MISSING_METADATA,
-                ValidationErrorCode.UNUSED_ENVIRONMENT,
-                ValidationErrorCode.WORKFLOW_TOO_LONG
+                LintCode.NAMING_CONVENTION_VIOLATION.name,
+                LintCode.MISSING_METADATA.name,
+                LintCode.UNUSED_ENVIRONMENT.name,
+                LintCode.WORKFLOW_TOO_LONG.name
             )
         }
 

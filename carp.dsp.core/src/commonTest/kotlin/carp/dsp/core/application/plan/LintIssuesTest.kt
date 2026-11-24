@@ -1,5 +1,6 @@
 package carp.dsp.core.application.plan
 
+import carp.dsp.core.application.authoring.validation.LintCode
 import carp.dsp.core.application.plan.ExecutionPlan
 import carp.dsp.core.application.plan.PlanIssue
 import carp.dsp.core.application.plan.PlanIssueSeverity
@@ -36,7 +37,7 @@ class LintIssuesTest
             listOf(
                 ValidationIssue(
                     severity = ValidationSeverity.ERROR,
-                    code = ValidationErrorCode.WORKFLOW_MISSING_ENVIRONMENT,
+                    code = ValidationErrorCode.WORKFLOW_MISSING_ENVIRONMENT.name,
                     message = "Step 'gsd' references non-existent environment 'env-x'.",
                     subjectId = "gsd"
                 )
@@ -55,7 +56,7 @@ class LintIssuesTest
     fun `a lint warning keeps its severity`()
     {
         val lint = ValidationResult(
-            listOf( ValidationIssue( ValidationSeverity.WARNING, ValidationErrorCode.UNUSED_ENVIRONMENT, "unused" ) )
+            listOf( ValidationIssue( ValidationSeverity.WARNING, LintCode.UNUSED_ENVIRONMENT.name, "unused" ) )
         )
 
         assertEquals( PlanIssueSeverity.WARNING, plan.withLintIssues( lint ).issues.first().severity )

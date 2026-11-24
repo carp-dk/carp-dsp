@@ -115,7 +115,7 @@ object WorkflowLinter
         descriptor.steps.filterIsInstance<ReferencedStepDescriptor>().map { step ->
             ValidationIssue(
                 severity = ValidationSeverity.ERROR,
-                code = ValidationErrorCode.WORKFLOW_UNRESOLVED_STEP_REFERENCE,
+                code = LintCode.WORKFLOW_UNRESOLVED_STEP_REFERENCE.name,
                 message = "Step '${step.id ?: step.uses}' is an unresolved 'uses:' reference to " +
                     "'${step.uses}'. Resolve the workflow against the step library before linting.",
                 path = "steps[${step.id ?: step.uses}]",
@@ -135,7 +135,7 @@ object WorkflowLinter
             issues.add(
                 ValidationIssue(
                     severity = ValidationSeverity.ERROR,
-                    code = ValidationErrorCode.WORKFLOW_STEP_ID_DUPLICATE,
+                    code = ValidationErrorCode.WORKFLOW_STEP_ID_DUPLICATE.name,
                     message = "Step ID '$dupId' is duplicated $count times in workflow. " +
                         "Ensure all step IDs are unique.",
                     path = "steps",
@@ -161,7 +161,7 @@ object WorkflowLinter
                 issues.add(
                     ValidationIssue(
                         severity = ValidationSeverity.ERROR,
-                        code = ValidationErrorCode.STEP_INPUT_PORT_DUPLICATE_ID,
+                        code = ValidationErrorCode.STEP_INPUT_PORT_DUPLICATE_ID.name,
                         message = "Input port ID '$dupId' is duplicated $count times in step '${step.id}'. " +
                             "Ensure input port IDs are unique within the step.",
                         path = "steps[${step.id}].inputs",
@@ -177,7 +177,7 @@ object WorkflowLinter
                 issues.add(
                     ValidationIssue(
                         severity = ValidationSeverity.ERROR,
-                        code = ValidationErrorCode.STEP_OUTPUT_PORT_DUPLICATE_ID,
+                        code = ValidationErrorCode.STEP_OUTPUT_PORT_DUPLICATE_ID.name,
                         message = "Output port ID '$dupId' is duplicated $count times in step '${step.id}'. " +
                             "Ensure output port IDs are unique within the step.",
                         path = "steps[${step.id}].outputs",
@@ -207,7 +207,7 @@ object WorkflowLinter
                 issues.add(
                     ValidationIssue(
                         severity = ValidationSeverity.ERROR,
-                        code = ValidationErrorCode.WORKFLOW_MISSING_ENVIRONMENT,
+                        code = ValidationErrorCode.WORKFLOW_MISSING_ENVIRONMENT.name,
                         message = "Step '${step.id}' references non-existent environment " +
                             "'${step.environmentId}'. Add environment '${step.environmentId}' " +
                             "to the environments section.",
@@ -233,7 +233,7 @@ object WorkflowLinter
                 issues.add(
                     ValidationIssue(
                         severity = ValidationSeverity.WARNING,
-                        code = ValidationErrorCode.WORKFLOW_UNKNOWN_ENV_KIND,
+                        code = LintCode.WORKFLOW_UNKNOWN_ENV_KIND.name,
                         message = "Environment kind '${envDesc.kind}' is not recognized. " +
                             "Supported kinds: ${SUPPORTED_ENV_KINDS.joinToString(", ")}.",
                         path = "environments.$envId.kind",
@@ -261,7 +261,7 @@ object WorkflowLinter
             val lockHint = if (kind == "pixi") "add a lockFile or pin each version" else "pin each version"
             ValidationIssue(
                 severity = ValidationSeverity.WARNING,
-                code = ValidationErrorCode.WORKFLOW_ENVIRONMENT_NOT_PINNED,
+                code = LintCode.WORKFLOW_ENVIRONMENT_NOT_PINNED.name,
                 message = "Environment '$envId' does not pin ${unpinned.joinToString(", ")}: " +
                     "each setup may install different versions; $lockHint.",
                 path = "environments.$envId.spec",
@@ -283,7 +283,7 @@ object WorkflowLinter
                 issues.add(
                     ValidationIssue(
                         severity = ValidationSeverity.WARNING,
-                        code = ValidationErrorCode.INVALID_UUID_FORMAT,
+                        code = LintCode.INVALID_UUID_FORMAT.name,
                         message = "Step ID '${step.id}' looks like a UUID but is not a valid one. " +
                             "Use a semantic ID (e.g., 'step-1') or a valid UUID.",
                         path = "steps[${step.id}].id",
@@ -299,7 +299,7 @@ object WorkflowLinter
                 issues.add(
                     ValidationIssue(
                         severity = ValidationSeverity.WARNING,
-                        code = ValidationErrorCode.INVALID_UUID_FORMAT,
+                        code = LintCode.INVALID_UUID_FORMAT.name,
                         message = "Task ID '$taskId' looks like a UUID but is not a valid one. " +
                             "Task IDs can be semantic strings or UUIDs.",
                         path = "steps[${step.id}].task.id",
@@ -328,7 +328,7 @@ object WorkflowLinter
                     issues.add(
                         ValidationIssue(
                             severity = ValidationSeverity.ERROR,
-                            code = ValidationErrorCode.WORKFLOW_DEP_REFERENCE_MISSING,
+                            code = ValidationErrorCode.WORKFLOW_DEP_REFERENCE_MISSING.name,
                             message = "Step '${step.id}' references non-existent upstream step '$upstreamId'. " +
                                 "Check the spelling of the upstream step ID.",
                             path = "steps[${step.id}].dependsOn",
@@ -384,7 +384,7 @@ object WorkflowLinter
                     issues.add(
                         ValidationIssue(
                             severity = ValidationSeverity.ERROR,
-                            code = ValidationErrorCode.WORKFLOW_DEP_CYCLE_DETECTED,
+                            code = ValidationErrorCode.WORKFLOW_DEP_CYCLE_DETECTED.name,
                             message = "Circular dependency detected involving step '${step.id}'. " +
                                 "Review the step dependencies to break the cycle.",
                             path = "steps[${step.id}].dependsOn",
@@ -425,7 +425,7 @@ object WorkflowLinter
                             issues.add(
                                 ValidationIssue(
                                     severity = ValidationSeverity.WARNING,
-                                    code = ValidationErrorCode.EXTERNAL_DATA_UNATTRIBUTED,
+                                    code = LintCode.EXTERNAL_DATA_UNATTRIBUTED.name,
                                     message = "External input '$portLabel' in step '${step.id}' has no uri " +
                                         "or citation. Attribute the dataset so the workflow's data " +
                                         "provenance is documented.",
@@ -439,7 +439,7 @@ object WorkflowLinter
                         issues.add(
                             ValidationIssue(
                                 severity = ValidationSeverity.WARNING,
-                                code = ValidationErrorCode.EXTERNAL_DATA_UNATTRIBUTED,
+                                code = LintCode.EXTERNAL_DATA_UNATTRIBUTED.name,
                                 message = "Input '$portLabel' in step '${step.id}' declares no source; " +
                                     "it is treated as unattributed external data. Declare a " +
                                     "'protocol' or 'external' source to document where the data " +
@@ -474,7 +474,7 @@ object WorkflowLinter
             if (stepId != null && !stepId.matches(namingPattern)) {
                 issues += ValidationIssue(
                     severity = ValidationSeverity.WARNING,
-                    code = ValidationErrorCode.NAMING_CONVENTION_VIOLATION,
+                    code = LintCode.NAMING_CONVENTION_VIOLATION.name,
                     message = "Step ID '${step.id}' does not follow naming convention. " +
                         "Use lowercase letters, numbers, dashes, or underscores.",
                     path = "steps[$index].id",
@@ -488,7 +488,7 @@ object WorkflowLinter
             if (!envId.matches(namingPattern)) {
                 issues += ValidationIssue(
                     severity = ValidationSeverity.WARNING,
-                    code = ValidationErrorCode.NAMING_CONVENTION_VIOLATION,
+                    code = LintCode.NAMING_CONVENTION_VIOLATION.name,
                     message = "Environment ID '$envId' does not follow naming convention. " +
                         "Use lowercase letters, numbers, dashes, or underscores.",
                     path = "environments['$envId']",
@@ -520,7 +520,7 @@ object WorkflowLinter
                 if (step.metadata?.description.isNullOrBlank()) {
                     issues += ValidationIssue(
                         severity = severity,
-                        code = ValidationErrorCode.MISSING_METADATA,
+                        code = LintCode.MISSING_METADATA.name,
                         message = "Step '${step.id}' is missing a description.",
                         path = "steps[$index].metadata",
                         subjectId = step.id
@@ -550,7 +550,7 @@ object WorkflowLinter
             if (envId !in usedEnvIds) {
                 issues += ValidationIssue(
                     severity = ValidationSeverity.WARNING,
-                    code = ValidationErrorCode.UNUSED_ENVIRONMENT,
+                    code = LintCode.UNUSED_ENVIRONMENT.name,
                     message = "Environment '$envId' is defined but never used by any step.",
                     path = "environments['$envId']",
                     subjectId = envId
@@ -575,7 +575,7 @@ object WorkflowLinter
         return listOf(
             ValidationIssue(
                 severity = ValidationSeverity.WARNING,
-                code = ValidationErrorCode.WORKFLOW_TOO_LONG,
+                code = LintCode.WORKFLOW_TOO_LONG.name,
                 message = "Workflow has ${descriptor.steps.size} steps " +
                     "(exceeds recommended maximum of ${config.maxStepsWarningThreshold}). " +
                     "Consider breaking it into smaller, more focused workflows.",

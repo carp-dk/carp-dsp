@@ -28,7 +28,7 @@ fun ExecutionPlan.withLintIssues( lint: ValidationResult ): ExecutionPlan
                 ValidationSeverity.WARNING -> PlanIssueSeverity.WARNING
                 ValidationSeverity.INFO -> PlanIssueSeverity.INFO
             },
-            code = issue.code.name,
+            code = issue.code,
             message = issue.message,
             stepId = issue.subjectId?.let { stepIdByDescriptorId[it] }
         )

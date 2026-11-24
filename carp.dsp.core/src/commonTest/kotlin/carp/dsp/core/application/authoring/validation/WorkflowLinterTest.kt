@@ -108,7 +108,7 @@ class WorkflowLinterTest
         val result = WorkflowLinter.lint(workflow)
 
         val error = result.issues.firstOrNull {
-            it.code == ValidationErrorCode.WORKFLOW_UNRESOLVED_STEP_REFERENCE
+            it.code == LintCode.WORKFLOW_UNRESOLVED_STEP_REFERENCE.name
         }
         assertNotNull(error)
         assertEquals(ValidationSeverity.ERROR, error.severity)
@@ -131,7 +131,7 @@ class WorkflowLinterTest
         assertEquals(1, errors.size)
         assertTrue(errors[0].message.contains("step-1"))
         assertTrue(errors[0].message.contains("2 times"))
-        assertEquals(ValidationErrorCode.WORKFLOW_STEP_ID_DUPLICATE, errors[0].code)
+        assertEquals(ValidationErrorCode.WORKFLOW_STEP_ID_DUPLICATE.name, errors[0].code)
     }
 
     @Test
@@ -172,7 +172,7 @@ class WorkflowLinterTest
         val errors = result.issues.filter { it.severity == ValidationSeverity.ERROR && it.path?.contains("inputs") == true }
         assertEquals(1, errors.size)
         assertTrue(errors[0].message.contains("port-1"))
-        assertEquals(ValidationErrorCode.STEP_INPUT_PORT_DUPLICATE_ID, errors[0].code)
+        assertEquals(ValidationErrorCode.STEP_INPUT_PORT_DUPLICATE_ID.name, errors[0].code)
     }
 
     // ── Check 3: Duplicate Output Port IDs ───────────────────────────────────
@@ -196,7 +196,7 @@ class WorkflowLinterTest
         val errors = result.issues.filter { it.severity == ValidationSeverity.ERROR && it.path?.contains("outputs") == true }
         assertEquals(1, errors.size)
         assertTrue(errors[0].message.contains("out-1"))
-        assertEquals(ValidationErrorCode.STEP_OUTPUT_PORT_DUPLICATE_ID, errors[0].code)
+        assertEquals(ValidationErrorCode.STEP_OUTPUT_PORT_DUPLICATE_ID.name, errors[0].code)
     }
 
     // ── Check 4: Step References Non-Existent Environment ────────────────────
@@ -216,7 +216,7 @@ class WorkflowLinterTest
         }
         assertEquals(1, errors.size)
         assertTrue(errors[0].message.contains("missing-env"))
-        assertEquals(ValidationErrorCode.WORKFLOW_MISSING_ENVIRONMENT, errors[0].code)
+        assertEquals(ValidationErrorCode.WORKFLOW_MISSING_ENVIRONMENT.name, errors[0].code)
     }
 
     // ── Check 5: Unknown Environment Kind ─────────────────────────────────────
@@ -236,7 +236,7 @@ class WorkflowLinterTest
         }
         assertEquals(1, warnings.size)
         assertTrue(warnings[0].message.contains("singularity"))
-        assertEquals(ValidationErrorCode.WORKFLOW_UNKNOWN_ENV_KIND, warnings[0].code)
+        assertEquals(LintCode.WORKFLOW_UNKNOWN_ENV_KIND.name, warnings[0].code)
     }
 
     // ── Check 10: Unpinned Environment ────────────────────────────────────────
@@ -247,7 +247,7 @@ class WorkflowLinterTest
                 steps = listOf(minimalStep()),
                 environments = mapOf("env-1" to EnvironmentDescriptor(name = "Test", kind = kind, spec = spec))
             )
-        ).issues.filter { it.code == ValidationErrorCode.WORKFLOW_ENVIRONMENT_NOT_PINNED }
+        ).issues.filter { it.code == LintCode.WORKFLOW_ENVIRONMENT_NOT_PINNED.name }
 
     @Test
     fun `lint warns on an unpinned dependency and names it`()
@@ -321,7 +321,7 @@ class WorkflowLinterTest
             environments = mapOf("env-1" to minimalEnvironment())
         )
         val result = WorkflowLinter.lint(workflow)
-        val warnings = result.issues.filter { it.code == ValidationErrorCode.INVALID_UUID_FORMAT }
+        val warnings = result.issues.filter { it.code == LintCode.INVALID_UUID_FORMAT.name }
         assertEquals(1, warnings.size)
         assertTrue(warnings[0].message.contains("not a valid one"))
         assertEquals(ValidationSeverity.WARNING, warnings[0].severity)
@@ -335,7 +335,7 @@ class WorkflowLinterTest
             environments = mapOf("env-1" to minimalEnvironment())
         )
         val result = WorkflowLinter.lint(workflow)
-        assertTrue(result.issues.none { it.code == ValidationErrorCode.INVALID_UUID_FORMAT })
+        assertTrue(result.issues.none { it.code == LintCode.INVALID_UUID_FORMAT.name })
     }
 
     @Test
@@ -361,7 +361,7 @@ class WorkflowLinterTest
         }
         assertEquals(1, warnings.size)
         assertTrue(warnings[0].message.contains("not a valid one"))
-        assertEquals(ValidationErrorCode.INVALID_UUID_FORMAT, warnings[0].code)
+        assertEquals(LintCode.INVALID_UUID_FORMAT.name, warnings[0].code)
     }
 
     @Test
@@ -396,7 +396,7 @@ class WorkflowLinterTest
         val errors = result.issues.filter { it.severity == ValidationSeverity.ERROR && it.message.contains("non-existent") }
         assertEquals(1, errors.size)
         assertTrue(errors[0].message.contains("missing-step"))
-        assertEquals(ValidationErrorCode.WORKFLOW_DEP_REFERENCE_MISSING, errors[0].code)
+        assertEquals(ValidationErrorCode.WORKFLOW_DEP_REFERENCE_MISSING.name, errors[0].code)
     }
 
     @Test
@@ -427,7 +427,7 @@ class WorkflowLinterTest
         val result = WorkflowLinter.lint(workflow)
         val errors = result.issues.filter { it.severity == ValidationSeverity.ERROR && it.message.contains("Circular") }
         assertEquals(1, errors.size)
-        assertEquals(ValidationErrorCode.WORKFLOW_DEP_CYCLE_DETECTED, errors[0].code)
+        assertEquals(ValidationErrorCode.WORKFLOW_DEP_CYCLE_DETECTED.name, errors[0].code)
     }
 
     @Test
@@ -482,7 +482,7 @@ class WorkflowLinterTest
     // ── Check 9: Unattributed External Boundary Inputs ────────────────────────
 
     private fun externalProvenanceIssues(result: dk.cachet.carp.analytics.domain.validation.ValidationResult) =
-        result.issues.filter { it.code == ValidationErrorCode.EXTERNAL_DATA_UNATTRIBUTED }
+        result.issues.filter { it.code == LintCode.EXTERNAL_DATA_UNATTRIBUTED.name }
 
     @Test
     fun `lint warns for external input with no uri or citation`()
@@ -643,7 +643,7 @@ class WorkflowLinterTest
         val result = WorkflowLinter.lint(descriptor, LinterConfiguration.LENIENT)
 
         val errors = result.issues.filter {
-            it.code == ValidationErrorCode.NAMING_CONVENTION_VIOLATION
+            it.code == LintCode.NAMING_CONVENTION_VIOLATION.name
         }
         assertTrue(errors.isEmpty())
     }
@@ -655,7 +655,7 @@ class WorkflowLinterTest
         val result = WorkflowLinter.lint(descriptor, LinterConfiguration.STRICT)
 
         val error = result.issues.find {
-            it.code == ValidationErrorCode.NAMING_CONVENTION_VIOLATION &&
+            it.code == LintCode.NAMING_CONVENTION_VIOLATION.name &&
                     it.path?.contains("steps") == true
         }
 
@@ -673,7 +673,7 @@ class WorkflowLinterTest
             val result = WorkflowLinter.lint(descriptor, LinterConfiguration.STRICT)
 
             val errors = result.issues.filter {
-                it.code == ValidationErrorCode.NAMING_CONVENTION_VIOLATION
+                it.code == LintCode.NAMING_CONVENTION_VIOLATION.name
             }
             assertEquals(0, errors.size, "Valid ID '$validId' should not be flagged")
         }
@@ -686,7 +686,7 @@ class WorkflowLinterTest
         val result = WorkflowLinter.lint(descriptor, LinterConfiguration.STRICT)
 
         val error = result.issues.find {
-            it.code == ValidationErrorCode.NAMING_CONVENTION_VIOLATION &&
+            it.code == LintCode.NAMING_CONVENTION_VIOLATION.name &&
                     it.path?.contains("environments") == true
         }
 
@@ -703,7 +703,7 @@ class WorkflowLinterTest
             val result = WorkflowLinter.lint(descriptor, LinterConfiguration.STRICT)
 
             val errors = result.issues.filter {
-                it.code == ValidationErrorCode.NAMING_CONVENTION_VIOLATION &&
+                it.code == LintCode.NAMING_CONVENTION_VIOLATION.name &&
                         it.path?.contains("environments") == true
             }
             assertEquals(0, errors.size, "Valid environment ID '$validId' should not be flagged")
@@ -719,7 +719,7 @@ class WorkflowLinterTest
         val result = WorkflowLinter.lint(descriptor, LinterConfiguration.DEFAULT)
 
         val errors = result.issues.filter {
-            it.code == ValidationErrorCode.MISSING_METADATA
+            it.code == LintCode.MISSING_METADATA.name
         }
         assertTrue(errors.isEmpty())
     }
@@ -731,7 +731,7 @@ class WorkflowLinterTest
         val result = WorkflowLinter.lint(descriptor, LinterConfiguration.STRICT)
 
         val error = result.issues.find {
-            it.code == ValidationErrorCode.MISSING_METADATA
+            it.code == LintCode.MISSING_METADATA.name
         }
 
         assertNotNull(error)
@@ -747,7 +747,7 @@ class WorkflowLinterTest
         val result = WorkflowLinter.lint(descriptor, config)
 
         val error = result.issues.find {
-            it.code == ValidationErrorCode.MISSING_METADATA
+            it.code == LintCode.MISSING_METADATA.name
         }
 
         assertNotNull(error)
@@ -763,7 +763,7 @@ class WorkflowLinterTest
         val result = WorkflowLinter.lint(descriptor, LinterConfiguration.LENIENT)
 
         val errors = result.issues.filter {
-            it.code == ValidationErrorCode.UNUSED_ENVIRONMENT
+            it.code == LintCode.UNUSED_ENVIRONMENT.name
         }
         assertTrue(errors.isEmpty())
     }
@@ -775,7 +775,7 @@ class WorkflowLinterTest
         val result = WorkflowLinter.lint(descriptor, LinterConfiguration.STRICT)
 
         val error = result.issues.find {
-            it.code == ValidationErrorCode.UNUSED_ENVIRONMENT
+            it.code == LintCode.UNUSED_ENVIRONMENT.name
         }
 
         assertNotNull(error)
@@ -790,7 +790,7 @@ class WorkflowLinterTest
         val result = WorkflowLinter.lint(descriptor, LinterConfiguration.STRICT)
 
         val errors = result.issues.filter {
-            it.code == ValidationErrorCode.UNUSED_ENVIRONMENT
+            it.code == LintCode.UNUSED_ENVIRONMENT.name
         }
         assertTrue(errors.isEmpty())
     }
@@ -805,7 +805,7 @@ class WorkflowLinterTest
         val result = WorkflowLinter.lint(descriptor, config)
 
         val errors = result.issues.filter {
-            it.code == ValidationErrorCode.WORKFLOW_TOO_LONG
+            it.code == LintCode.WORKFLOW_TOO_LONG.name
         }
         assertTrue(errors.isEmpty(), "High threshold should not flag 15 steps")
     }
@@ -818,7 +818,7 @@ class WorkflowLinterTest
         val result = WorkflowLinter.lint(descriptor, config)
 
         val error = result.issues.find {
-            it.code == ValidationErrorCode.WORKFLOW_TOO_LONG
+            it.code == LintCode.WORKFLOW_TOO_LONG.name
         }
 
         assertNotNull(error)
@@ -835,7 +835,7 @@ class WorkflowLinterTest
         val result = WorkflowLinter.lint(descriptor, config)
 
         val error = result.issues.find {
-            it.code == ValidationErrorCode.WORKFLOW_TOO_LONG
+            it.code == LintCode.WORKFLOW_TOO_LONG.name
         }
 
         assertNotNull(error, "Should flag when exceeding custom threshold of 3")
@@ -850,7 +850,7 @@ class WorkflowLinterTest
         val result = WorkflowLinter.lint(descriptor, config)
 
         val errors = result.issues.filter {
-            it.code == ValidationErrorCode.WORKFLOW_TOO_LONG
+            it.code == LintCode.WORKFLOW_TOO_LONG.name
         }
         assertTrue(errors.isEmpty(), "Should not flag when at threshold (not exceeding)")
     }
@@ -865,11 +865,11 @@ class WorkflowLinterTest
 
         val extendedRuleErrors = result.issues.filter { issue ->
             issue.code in listOf(
-                ValidationErrorCode.NAMING_CONVENTION_VIOLATION,
-                ValidationErrorCode.DEPRECATED_VOCABULARY_DETECTED,
-                ValidationErrorCode.MISSING_METADATA,
-                ValidationErrorCode.UNUSED_ENVIRONMENT,
-                ValidationErrorCode.WORKFLOW_TOO_LONG
+                LintCode.NAMING_CONVENTION_VIOLATION.name,
+                LintCode.DEPRECATED_VOCABULARY_DETECTED.name,
+                LintCode.MISSING_METADATA.name,
+                LintCode.UNUSED_ENVIRONMENT.name,
+                LintCode.WORKFLOW_TOO_LONG.name
             )
         }
 
@@ -884,11 +884,11 @@ class WorkflowLinterTest
 
         val extendedRuleErrors = result.issues.filter { issue ->
             issue.code in listOf(
-                ValidationErrorCode.NAMING_CONVENTION_VIOLATION,
-                ValidationErrorCode.DEPRECATED_VOCABULARY_DETECTED,
-                ValidationErrorCode.MISSING_METADATA,
-                ValidationErrorCode.UNUSED_ENVIRONMENT,
-                ValidationErrorCode.WORKFLOW_TOO_LONG
+                LintCode.NAMING_CONVENTION_VIOLATION.name,
+                LintCode.DEPRECATED_VOCABULARY_DETECTED.name,
+                LintCode.MISSING_METADATA.name,
+                LintCode.UNUSED_ENVIRONMENT.name,
+                LintCode.WORKFLOW_TOO_LONG.name
             )
         }
 

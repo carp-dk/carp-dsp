@@ -7,15 +7,10 @@ import dk.cachet.carp.analytics.domain.workflow.Step
 import dk.cachet.carp.common.application.UUID
 
 /**
- * BindingsResolver builds a ResolvedBindings instance for a single Step.
+ * Resolves the locations of a step's inputs and outputs while a run is planned.
  *
- * It resolves:
- * - Logical input sources → concrete ResolvedInput with resolved DataLocations
- * - Declared outputs → ResolvedOutput with resolved DataLocations
- *
- * **Design:** This resolver is now **fully extensible**. It delegates all path/location
- * resolution logic to the DataLocation implementations themselves (Strategy Pattern).
- * Adding new DataLocation types requires **no changes** to this resolver.
+ * Outputs are placed in the run workspace. Step-linked inputs get the location of the producer's output;
+ * external inputs keep their own location.
  */
 class BindingsResolver
 {
@@ -33,13 +28,10 @@ class BindingsResolver
     )
 
     /**
-     * Resolves a step's inputs and outputs into concrete ResolvedBindings.
+     * Returns the resolved inputs and outputs of [step], which is at position [executionIndex] in the plan.
      *
-     * @param step The step to resolve bindings for
-     * @param plannedSteps Map of already planned steps (stepId -> PlannedStep)
-     * @param issues Mutable list to collect any resolution issues
-     * @param executionIndex Base workspace directory for path resolution
-     * @return ResolvedBindings instance (even if errors exist)
+     * [plannedSteps] must already hold every step that [step] reads from. Problems are added to [issues];
+     * bindings are returned even when there are errors, so the whole plan can still be checked.
      */
     fun resolve(
         step: Step,
@@ -54,7 +46,7 @@ class BindingsResolver
             .mapNotNull { ps -> ps.metadata.descriptorId?.let { it to ps } }
             .toMap()
 
-        // Resolve outputs - delegate to each location's resolve() method
+        // Place outputs in the run workspace
         val outputs = resolveOutputs( step, executionIndex, stepName )
 
         // Resolve inputs - handle both external and step-based inputs
@@ -101,7 +93,7 @@ class BindingsResolver
     /**
      * Resolves step inputs based on their origin (external or step-based).
      *
-     * **External inputs** (stepRef == null): Use location as-is (or resolve if needed)
+     * **External inputs** (stepRef == null): Use location as-is
      * **Step-based inputs** (stepRef != null): Get location from producer step's output
      */
     private fun resolveInputs(
